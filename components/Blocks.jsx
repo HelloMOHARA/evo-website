@@ -1,3 +1,5 @@
+import Tbc from './Tbc';
+
 // Renders a body written as an array of blocks. Used by insights articles, the legal
 // pages and the longer FAQ answers, so all three read the same and there is one
 // renderer to fix rather than three.
@@ -8,9 +10,11 @@
 //   '- '        bullet          consecutive bullets group into one list
 //   '1. '       numbered        consecutive numbers group into one list
 //   '| a | b |' table row       consecutive rows group into one table, first row is the head
+//   '![alt](/path)'             picture on its own line
+//   '?? '       yellow tag      an open question, hidden at launch
 //   anything else               paragraph
 //
-// Inline **bold** and *italic* are rendered. Bare URLs and email addresses are linked,
+// Inline **bold**, *italic* and [text](address) links are rendered. Bare URLs and email addresses are linked,
 // because the legal pages quote them as plain text and a privacy notice that tells you
 // to email someone should let you click it.
 
@@ -41,10 +45,19 @@ function autolink(text, keyPrefix) {
 }
 
 export function inline(text, keyPrefix) {
-  // Split on **bold** and *italic* without pulling in a markdown dependency.
-  const parts = String(text).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  // Split on [text](address), **bold** and *italic* without a markdown dependency.
+  const parts = String(text).split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return parts.filter(Boolean).map((p, i) => {
     const k = `${keyPrefix}-${i}`;
+    const link = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (link) {
+      const external = /^https?:/.test(link[2]);
+      return (
+        <a key={k} href={link[2]} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+          {link[1]}
+        </a>
+      );
+    }
     if (p.startsWith('**') && p.endsWith('**')) return <strong key={k}>{autolink(p.slice(2, -2), k)}</strong>;
     if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={k}>{autolink(p.slice(1, -1), k)}</em>;
     return autolink(p, k);
@@ -133,7 +146,16 @@ export default function Blocks({ body, headingLevel = 2 }) {
       continue;
     }
 
-    if (b.startsWith('### ')) {
+    const picture = b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (b.startsWith('?? ')) {
+      out.push(
+        <Tbc block key={i}>
+          {b.slice(3)}
+        </Tbc>
+      );
+    } else if (picture) {
+      out.push(<img key={i} src={picture[2]} alt={picture[1]} loading="lazy" decoding="async" />);
+    } else if (b.startsWith('### ')) {
       out.push(<H3 key={i}>{inline(b.slice(4), `h3${i}`)}</H3>);
     } else if (b.startsWith('## ')) {
       out.push(<H2 key={i}>{inline(b.slice(3), `h2${i}`)}</H2>);

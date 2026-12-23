@@ -120,8 +120,8 @@ export const regulatorQuote = {
   cleared: true,
 };
 
-// Moved off the homepage (brief HOME, "Remove from the homepage") and now shown on
-// /who-we-help/landlords-and-agents, which is the audience they were written by.
+// From private landlords and agents. Not shown on the site since the landlords and managing
+// agents page was removed in December 2026; kept here in case EVO wants to use them.
 //
 // These seven are already published on evo-pm.com today, so they carry no `cleared`
 // flag: the clearance question is whether EVO may publish them on the web, and EVO is
@@ -181,8 +181,9 @@ export const landlordTestimonials = [
 // from a 512MB master) rather than on Vimeo, which avoids a third-party player and its
 // consent banner for the sake of one clip.
 
-// The 90-second explainer (Vimeo 782482168) moves to /how-it-works (TBC item 6).
+// The explainer (Vimeo 782482168, 1 min 45 sec), shown on the homepage.
 export const explainerVideo = {
   vimeoId: '782482168',
   title: 'EVO explainer video',
+  poster: '/images/photos/evo-explainer-poster.jpg',
 };

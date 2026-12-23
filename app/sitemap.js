@@ -2,15 +2,18 @@ import { SITE_URL } from '@/data/site';
 import { insights } from '@/data/insights';
 import { faqCategories } from '@/data/faqs';
 
+import { coverSlugs } from '@/data/plans';
+
 const staticRoutes = [
   '',
   '/how-it-works',
   '/pricing',
+  ...Object.values(coverSlugs).map((s) => `/pricing/${s}`),
   '/who-we-help/housing',
   '/who-we-help/build-to-rent',
-  '/who-we-help/landlords-and-agents',
   '/compliance',
-  '/damp-and-mould',
+  '/compliance/statutory',
+  '/compliance/regulatory',
   '/case-studies',
   '/about',
   '/insights',

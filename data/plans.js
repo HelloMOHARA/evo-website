@@ -2,31 +2,13 @@
 // Update a price here and it changes everywhere on the site.
 // All prices are per home per month, plus VAT. null = Price on application.
 //
-// ONE PRICE LIST, 25 September 2026.
-// The site used to show three price columns — affordable housing, PRS, Build to Rent —
-// and a switcher to move between them. Two problems with that. It invited a reader to
-// work out which column they were in and why someone else paid less, and it did not
-// match practice: the September 2026 managed services agreement charges the affordable
-// housing rates, and B&D Reside is all new stock on the same rates. What actually moves
-// a price is the stock review, not the badge on the landlord.
-//
-// So there is now one published list, at the affordable housing rates — the highest of
-// the three — with the caveat below carrying the real variables. Nobody is ever quoted
-// upwards from the website, and the conversation about their stock happens in the room
-// where it belongs.
-//
-// orgTypes is kept, with a single entry, so nothing that imports it breaks and a second
-// list can come back if EVO ever wants one.
+// There is one published price list. orgTypes keeps a single entry so a second list can be
+// added later if it is ever needed.
 
 export const vatNote = 'All prices are per home per month, plus VAT.';
 
-// Shown at the top of the pricing page and under the homepage figure. Deliberately does
-// NOT promise that newer stock is cheaper: B&D Reside is entirely new stock and pays the
-// standard rate, and very old stock can move the other way.
-// Direction matters here, and it is deliberately left open. Naming a factor without
-// naming which way it pushes is honest and keeps the negotiation where it belongs, in the
-// portfolio review. It must never read as a promise that newer stock, or any particular
-// part of the country, is cheaper.
+// Shown at the top of the pricing page. Keep it neutral: say what can move a price, without
+// saying which way.
 export const priceCaveat =
   'These are our standard prices, based on London. Your own price is set after a stock review: the age and condition of the homes, the size of the portfolio and where they are can all move it, up or down.';
 
@@ -110,8 +92,9 @@ export const plans = [
     name: 'Home 500',
     threshold: 500,
     thresholdLabel: 'Up to £500 + VAT per repair',
-    coverage: 'Covers up to 85% of reactive repairs',
+    coverage: 'Covers 85 to 90% of reactive repairs',
     tag: 'Entry level',
+    summary: 'Our entry-level plan, for day-to-day repairs up to £500 plus VAT each.',
     short: 'Our entry-level plan. Lower-value, high-volume day-to-day repairs.',
     description:
       'Our entry-level reactive repairs and maintenance plan, covering a wide range of day-to-day repairs up to £500 plus VAT per repair. Covers heating, plumbing, drainage, electrical, locksmith, carpentry, tiling, windows, flooring and decorating repairs, and general household fixture maintenance.',
@@ -121,8 +104,10 @@ export const plans = [
     name: 'Home 1000',
     threshold: 1000,
     thresholdLabel: 'Up to £1,000 + VAT per repair',
-    coverage: 'Covers up to 95% of reactive repairs',
+    coverage: 'Covers 90 to 95% of reactive repairs',
     tag: 'Most popular',
+    summary:
+      'Our most popular plan, for a wider range of repairs up to £1,000 plus VAT each, including selected replacements where a repair is not viable.',
     short:
       'Our most popular plan. A broader mix of reactive works, including selected replacements where repair is not viable.',
     description:
@@ -133,8 +118,9 @@ export const plans = [
     name: 'Home Trust',
     threshold: 2500,
     thresholdLabel: 'Up to £2,500 + VAT per repair',
-    coverage: 'Covers up to 99% of reactive repairs',
+    coverage: 'Covers 95 to 99% of reactive repairs',
     tag: 'New build and BTR',
+    summary: 'Designed for new-build and Build to Rent homes, for repairs up to £2,500 plus VAT each.',
     short: 'Designed for new-build and Build to Rent. The fewest exceptions.',
     description:
       'Designed for new-build developments and Build to Rent portfolios. Because these homes have newer systems, fixtures and infrastructure, Home Trust covers everything within scope up to £2,500 plus VAT per repair (total labour and materials), without the layered thresholds or exclusions that older stock needs.',
@@ -158,7 +144,7 @@ export const managedTechnologyFeatures = [
   {
     group: 'Resident support',
     items: [
-      { text: 'Dedicated helpdesk, Monday to Friday 8.45am to 5.15pm' },
+      { text: 'Dedicated helpdesk, Monday to Friday 8am to 5pm' },
       'EVO Living App (iOS and Android)',
       '24/7 home emergency response',
     ],
@@ -172,7 +158,8 @@ export const managedTechnologyFeatures = [
 export const commonToAllPlans =
   'Repairs are resident-reported, reactive and like-for-like. Excluded: major renewals and component replacements, structural repairs, full installations, boiler replacements, rewires, roofing works, damp and mould remediation, and planned investment programmes.';
 
-// Same list for all three plans. Only the threshold changes.
+// From the EVO pricing PDF, December 2026. Home 1000 and Home Trust cover everything on the
+// list. Home 500 leaves out the repairs in notInHome500 below.
 export const planScope = [
   {
     category: 'Heating repairs',
@@ -298,6 +285,45 @@ export const planScope = [
   },
 ];
 
+// Marked with a cross for Home 500 in the EVO pricing PDF, and a tick for the other two plans.
+export const notInHome500 = [
+  'Heating pipework repairs up to 10 metres',
+  'Replacement of standard room thermostats and heating timers',
+  'Replacement of heating control valves',
+  'Repair or replacement of heating valve motors',
+  'Advanced heating system fault diagnosis',
+  'Repairs to accessible heating pipework',
+  'Full toilet replacement where repair is not viable',
+  'Internal waste pipe repairs',
+  'Shower screen replacement',
+  'Larger reinstatement works following leaks',
+  'Replacement of standard bathroom basin and pedestal',
+  'Replacement of float valves in internal water storage tanks',
+  'Minor electrical component replacements',
+  'Replacement of RCD safety switches within existing consumer units',
+  'Electrical fault finding and diagnostics',
+  'Minor remedial wiring repairs',
+  'Replacement of damaged spur wiring to fixed appliances',
+  'Replacement of electric showers',
+  'Replacement of standard kitchen extractor fans',
+  'Replacement of standard hollow-core internal doors',
+  'Replacement of standard kitchen cabinet doors',
+  'Partial replacement of standard laminate worktops',
+  'Replacement of tiles with Aqua boards or UPVC in wet areas only, including ledges',
+  'Replacement of standard window restrictors',
+  'Broader adjustment and realignment work',
+  'Broader reinstatement allowance following leak damage',
+  'Localised accessible subfloor repairs',
+  'Broader reinstatement following internal leak damage',
+];
+
+// The repairs a plan covers and leaves out, by category.
+export const scopeFor = (planId) =>
+  planScope.map(({ category, items }) => {
+    const out = planId === 'home500' ? items.filter((i) => notInHome500.includes(i)) : [];
+    return { category, covered: items.filter((i) => !out.includes(i)), notCovered: out };
+  });
+
 // EVERYTHING EVO DOES BEYOND A REACTIVE REPAIR, IN ONE PLACE.
 //
 // Sam, 30 September: "we also need somewhere on a homepage to point to all the additional work
@@ -352,7 +378,7 @@ export const variableWorks = [
     what: 'Insurance works',
     sub: 'Escape of water, fire and impact damage, managed alongside the reactive service.',
   },
-  { what: 'Damp and mould', sub: 'A defined three-stage procedure that sits outside every plan.' },
+  { what: 'Damp and mould', sub: 'Charged separately from the repair plans.' },
 ];
 
 export const addons = [
@@ -360,6 +386,7 @@ export const addons = [
     id: 'electrical',
     icon: 'bolt',
     name: 'Electrical Compliance Cover',
+    summary: 'Inspection, testing and certification, managed for you.',
     note: 'Minimum three-year term.',
     intro:
       'A fully managed electrical compliance service to help housing providers keep homes safe, meet regulatory requirements and see the position across their whole portfolio. Inspection, testing, certification and reporting come together in one digitally managed service, with complete audit trails and real-time compliance visibility.',
@@ -441,7 +468,8 @@ export const addons = [
     id: 'communal',
     icon: 'building',
     name: 'Communal reporting',
-    note: 'Charged in two parts: per home for the software, and per block. The per-block charge is shown separately because it is not a per-home cost.',
+    summary: 'Residents report issues in shared areas through the same app.',
+    note: 'Charged in two parts: per home for the software, and per block.',
     intro:
       'Residents report communal issues (lighting, doors, lifts, bin stores, grounds) in the same app they use for their own home, and those reports are tracked and evidenced against the block rather than against a tenancy. Block managers and housing officers see the position for the whole building in one place.',
     includes: [
@@ -453,8 +481,8 @@ export const addons = [
     ],
     detail: [
       {
-        heading: 'How the charge works',
-        body: 'The software fee is charged per home per month, alongside your plan. The block standing charge is charged per block per month and is not a per-home cost, so it is shown separately in your summary rather than added to the per-home figure. Communal repairs themselves are quoted and approved before any work starts.',
+        title: 'How the charge works',
+        body: 'The software fee is charged per home per month, alongside your plan. The block standing charge is charged per block per month and is not a per-home cost. Communal repairs themselves are quoted and approved before any work starts.',
       },
     ],
   },
@@ -462,6 +490,7 @@ export const addons = [
     id: 'gasBoiler',
     icon: 'flame',
     name: 'Gas Boiler Cover',
+    summary: 'Annual service, safety certificate and breakdown repairs.',
     note: null,
     intro:
       'A fully managed service to keep heating systems safe, compliant and working throughout the year, with complete visibility across servicing, repairs and compliance, supported by real-time reporting and full audit trails.',
@@ -566,10 +595,21 @@ export const pricingFaqs = [
   { q: 'Can we change plan later?', a: 'Yes. You can upgrade your plan at any time.' },
   {
     q: 'Is damp and mould included?',
-    a: 'No. It is handled under our damp and mould procedure and quoted separately. See the damp and mould page.',
-    link: { href: '/damp-and-mould', label: 'Damp and mould' },
+    a: 'No. It is charged separately. The initial visit is £129 plus VAT, and any further work is quoted for your approval.',
+    link: { href: '/compliance/regulatory#damp-and-mould', label: 'Damp and mould' },
   },
 ];
+
+// The page address for each plan and optional cover, under /pricing.
+export const coverSlugs = {
+  home500: 'home-500',
+  home1000: 'home-1000',
+  homeTrust: 'home-trust',
+  electrical: 'electrical-compliance',
+  gasBoiler: 'gas-boiler',
+  communal: 'communal-reporting',
+};
+export const coverPath = (id) => `/pricing/${coverSlugs[id]}`;
 
 // Helpers
 export function getOrgType(id) {

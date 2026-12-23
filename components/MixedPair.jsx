@@ -15,18 +15,12 @@ import Illustration from '@/components/Illustration';
 // the kind of place, the kind of reader. The photograph carries the evidence that EVO turns
 // up to it. Put next to each other they make an argument that neither makes alone: this is
 // your stock, and these are the actual people who arrive at it. That is why the photograph
-// keeps its caption and real alt text while the drawing is decorative.
+// keeps its real alt text while the drawing is decorative.
 //
 // The photograph is CROPPED to the circle and the drawing is CONTAINED in it. See
 // globals.css: these vignettes have orange squares floating outside the disc, and cropping
 // one would cut them off.
-export default function MixedPair({ art, photo, photoAlt, photoWidth, photoHeight, caption, size = 240 }) {
-  // The caption sits OUTSIDE the flex row rather than in it as a full-width item. The
-  // obvious version - `flex: 1 0 100%` on the caption - does not work, and the reason is
-  // worth knowing: a flex item's hypothetical main size is its basis clamped by max-width,
-  // so `flex-basis: 100%` with `max-width: 52ch` resolves to 52ch, which fits beside two
-  // 240px circles inside a 1200px container. It sat as a third column, and no amount of
-  // extra specificity fixed it because specificity was never the problem.
+export default function MixedPair({ art, photo, photoAlt, photoWidth, photoHeight, size = 240 }) {
   return (
     <div className="mixed-pair">
       <div className="circle-row mixed-pair__row">
@@ -41,7 +35,6 @@ export default function MixedPair({ art, photo, photoAlt, photoWidth, photoHeigh
           />
         </figure>
       </div>
-      {caption && <p className="mixed-pair__caption">{caption}</p>}
     </div>
   );
 }

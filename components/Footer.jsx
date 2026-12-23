@@ -1,20 +1,10 @@
 import Link from 'next/link';
-import { footerNav, company, social, awards, contact } from '@/data/site';
+import { footerNav, company, social, contact } from '@/data/site';
 import { frameworkLogos, accreditationLogos, awardBadges } from '@/data/logos';
 import LogoStrip from './LogoStrip';
 
-// Rebuilt 25 September 2026 (Sam, point 13).
-//
-// Three things were wrong with it. It was the largest block of navy left on the site,
-// which cut against the whole reason Treatment B went warm. Its columns were a shape
-// invented for the footer rather than the agreed site map. And its logo strip mixed real
-// logos at four different optical sizes with four yellow TBC tags, which would have left
-// four holes the moment TBC was switched off.
-//
-// Now: a warm dark ground that belongs to the palette, columns that mirror the header,
-// logos normalised to one height with the unavailable ones simply not listed, and the
-// awards carrying the same laurel mark as the hero.
-
+// Matches the footer on the original evo-pm.com: slate ground, orange column headings, the
+// real award artwork, and every framework and accreditation logo in one place.
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -22,7 +12,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <img src="/images/brand/evo-logo-horizontal-white.png" alt="EVO" width="91" height="40" />
-            <p>A fully managed, fixed-price repairs service for housing landlords.</p>
+            <p className="footer-strap">For landlords who care</p>
             {/* One address, one number, one link. The block carried a sales email, a
                 residents link, a phone number and a WhatsApp number, and Residents
                 already has a column of its own further along. */}
@@ -67,28 +57,17 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* The real winner badges, which exist only as light artwork for a dark ground —
-            which is exactly what this is. The text beside them is not decoration: an
-            award is never shown without the client it was won with. */}
+        {/* Award badges only, no written list (Jane, December 2026). The clients are named in the alt text. */}
         <div className="footer-awards" aria-label="Awards">
           {awardBadges && (
             <img
               src={awardBadges.src}
-              alt="Housing Executive Awards 2025 winner and Housing Digital Innovation Awards 2024 winner"
+              alt="Housing Executive Awards 2025 winner, with IDS. Housing Digital Innovation Awards 2024 winner, with B&amp;D Reside."
               width={awardBadges.width}
               height={awardBadges.height}
               loading="lazy"
             />
           )}
-          <ul>
-            {awards.map((a) => (
-              <li key={a.id}>
-                <Link href={a.href}>
-                  <strong>{a.name}</strong> {a.category}, won with {a.client}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="footer-logos">
@@ -116,6 +95,9 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/privacy-policy">Privacy policy</Link>
+            </li>
+            <li>
+              <Link href="/privacy-policy#cookies">Cookies</Link>
             </li>
             <li>
               <Link href="/contact">Contact</Link>

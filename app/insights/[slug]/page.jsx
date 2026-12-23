@@ -57,7 +57,7 @@ export default async function InsightPage({ params }) {
           <article className="prose">
             {dated && (
               <p className="ev3-dated">
-                Published {formatDate(a.date)}. EVO&rsquo;s plans, prices and service have changed since — see{' '}
+                Published {formatDate(a.date)}. EVO&rsquo;s plans, prices and service have changed since. See{' '}
                 <Link href="/pricing">current plans and pricing</Link> or{' '}
                 <Link href="/how-it-works">how the service works today</Link>.
               </p>

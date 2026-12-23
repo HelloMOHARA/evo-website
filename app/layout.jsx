@@ -1,3 +1,6 @@
+import ScrollFocus from '@/components/ScrollFocus';
+import CookieConsent from '@/components/CookieConsent';
+import VisitorStats from '@/components/VisitorStats';
 import localFont from 'next/font/local';
 import './globals.css';
 import Header from '@/components/Header';
@@ -28,10 +31,10 @@ export const metadata = {
     locale: 'en_GB',
     images: [
       {
-        url: '/images/photos/evo-operations-team.webp',
+        url: '/images/photos/evo-operative-arriving-terraced-street.webp',
         width: 1600,
-        height: 945,
-        alt: 'The EVO operations team',
+        height: 685,
+        alt: 'An EVO operative arriving at a terraced street to carry out a repair',
       },
     ],
   },
@@ -78,9 +81,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-GB" className={quicksand.variable}>
       <body>
+        <ScrollFocus />
+        {process.env.VERCEL_ENV === 'production' && <VisitorStats />}
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <CookieConsent live={process.env.VERCEL_ENV === 'production'} />
         <Banner />
         <Header />
         <main id="main">{children}</main>

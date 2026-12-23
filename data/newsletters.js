@@ -52,6 +52,8 @@ export const newsletters = [
   { n: 32, slug: 'newsletter-32-june-2026', label: 'June 2026', date: '2026-06-01' },
   { n: 33, slug: 'newsletter-33-july-2026', label: 'July 2026', date: '2026-07-01' },
   { n: 34, slug: 'newsletter-34-august-2026', label: 'August 2026', date: '2026-08-01' },
+  { n: 35, slug: 'newsletter-35-sepoct-2026', label: 'September and October 2026', date: '2026-09-01' },
+  { n: 36, slug: 'newsletter-36-november-2026', label: 'November 2026', date: '2026-11-01' },
 ].map((x) => ({ ...x, restored: false, body: null }));
 
 export function newslettersByYear() {

@@ -59,7 +59,7 @@ export const audiences = [
     w: 652,
     h: 1271,
     alt: 'EVO Trades App home screen with new, upcoming and completed jobs',
-    more: 'Jobs are offered only into the hours a firm has made available, in their area and for their trade, and arrive with the access details and the service history attached.',
+    more: 'Tradespeople are offered jobs that match their trade, area and availability, with the access details and service history included.',
     links: [{ href: '/trades', label: 'Join the trades network' }],
   },
 ];

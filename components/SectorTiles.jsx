@@ -15,11 +15,6 @@ export const sectors = [
     title: 'Build to Rent & institutional PRS',
     body: 'Home Trust, written for newer stock, with a resident experience that supports retention.',
   },
-  {
-    href: '/who-we-help/landlords-and-agents',
-    title: 'Landlords & managing agents',
-    body: 'Accredited trades, out-of-hours cover, and one live record the tenant, the agent and the landlord can all see.',
-  },
 ];
 
 export default function SectorTiles() {

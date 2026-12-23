@@ -15,7 +15,7 @@ export default function MailingListForm({ cta = 'Subscribe and get the guide' })
 
   if (done) {
     return (
-      <div className="form-status" role="status">
+      <div className="form-status" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
         <p className="mb-0">
           <strong>Thank you.</strong> The sign-up form is not connected to Mailchimp yet, so nothing has been sent.
         </p>

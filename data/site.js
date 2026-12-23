@@ -21,6 +21,11 @@ export const SITE_URL = 'https://evo-pm.com';
 //
 // Still worth a second pair of eyes from EVO, because a phone number on every page is
 // expensive to get wrong.
+// Google Analytics. Paste EVO's ID here (it starts G-) and it runs on the live site for visitors
+// who accept cookies. The old site used two, G-X7594KLDZ7 and G-WDW7JM5630: EVO to say which.
+// While this is empty, nothing is sent to Google and the live site shows no cookie banner.
+export const googleAnalyticsId = '';
+
 export const company = {
   name: 'EVO',
   legalName: 'Evo Digital Technologies Limited',
@@ -57,7 +62,7 @@ export const contact = {
   residentEmailConfirmed: true,
   // Confirmed by Sam, 27 September. Closes TBC item 12, which was showing a visible tag on
   // /residents, /pricing and /faqs/residents.
-  helpdeskHours: 'Monday to Friday, 8.45am to 5.15pm',
+  helpdeskHours: 'Monday to Friday, 8am to 5pm',
   callsRecorded: true,
 };
 
@@ -82,18 +87,9 @@ export const social = [
   { label: 'X (Twitter)', href: 'https://twitter.com/evo_pm' },
 ];
 
-// THE AGREED SITE MAP, 22 September, as drawn: six tabs, two dropdowns, three utility
-// links and one button. The order is the buying path — what it is, what it costs, the
-// thing you are graded on, proof, who you are.
-//
-//   How it works · Plans & pricing · Who we help ▾ · Compliance · Case studies · About ▾
-//   ... then Residents · Trades · Client login, top right, and Book a portfolio review.
-//
-// Two things the map settles that the build had drifted from:
-//   - Insights is DEMOTED under About. Every article keeps its URL and its search
-//     value; the latest three still surface on the homepage. It does not earn a tab.
-//   - Residents is a UTILITY link, not a tab. The main nav is the buying path, and a
-//     resident is not the buyer. It stays prominent in the footer.
+// Menu agreed with Steve and Jane, December 2026. Insights has its own item, Compliance
+// has two parts, and Who we help covers two sectors. Residents, Trades and Client login
+// are utility links beside the Contact us button.
 export const mainNav = [
   { label: 'How it works', href: '/how-it-works' },
   { label: 'Plans & pricing', href: '/pricing' },
@@ -101,45 +97,21 @@ export const mainNav = [
     label: 'Who we help',
     href: '/who-we-help/housing',
     children: [
-      {
-        label: 'Housing associations & councils',
-        href: '/who-we-help/housing',
-      },
-      {
-        label: 'Build to Rent & institutional PRS',
-        href: '/who-we-help/build-to-rent',
-      },
-      {
-        label: 'Landlords & managing agents',
-        href: '/who-we-help/landlords-and-agents',
-      },
-    ],
-  },
-  // Flat, per the map. Damp and mould keeps its own URL and its own search ground, and
-  // is reached from inside the Compliance page rather than from a dropdown.
-  { label: 'Compliance', href: '/compliance' },
-  // Sam asked for IDS and B&D under Case studies the way Who we help has its three.
-  // These are ANCHORS, not separate pages: both case studies live on one URL today. The
-  // brief specifies /case-studies/ids and /case-studies/bd-reside as their own pages, which
-  // is the better answer for search - one title tag and one H1 per intent - but that is a
-  // page split rather than a nav change, so it is flagged rather than done here.
-  {
-    label: 'Case studies',
-    href: '/case-studies',
-    children: [
-      { label: 'All case studies', href: '/case-studies' },
-      { label: 'Industrial Dwellings Society', href: '/case-studies#ids' },
-      { label: 'B&D Reside', href: '/case-studies#bd-reside' },
+      { label: 'Housing Associations & Councils', href: '/who-we-help/housing' },
+      { label: 'Build to Rent & institutional PRS', href: '/who-we-help/build-to-rent' },
     ],
   },
   {
-    label: 'About',
-    href: '/about',
+    label: 'Compliance',
+    href: '/compliance',
     children: [
-      { label: 'About EVO', href: '/about' },
-      { label: 'Insights', href: '/insights' },
+      { label: 'Statutory compliance', href: '/compliance/statutory' },
+      { label: 'Regulatory compliance', href: '/compliance/regulatory' },
     ],
   },
+  { label: 'Case studies', href: '/case-studies' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'About', href: '/about' },
 ];
 
 // Site map, "Resident zone and utility — off the main nav". Client login is on the
@@ -161,17 +133,16 @@ export const footerNav = [
     links: [
       { label: 'How it works', href: '/how-it-works' },
       { label: 'Plans & pricing', href: '/pricing' },
-      { label: 'Compliance', href: '/compliance' },
-      { label: 'Damp & mould', href: '/damp-and-mould' },
+      { label: 'Statutory compliance', href: '/compliance/statutory' },
+      { label: 'Regulatory compliance', href: '/compliance/regulatory' },
       { label: 'Case studies', href: '/case-studies' },
     ],
   },
   {
     heading: 'Who we help',
     links: [
-      { label: 'Housing associations & councils', href: '/who-we-help/housing' },
+      { label: 'Housing Associations & Councils', href: '/who-we-help/housing' },
       { label: 'Build to Rent & institutional PRS', href: '/who-we-help/build-to-rent' },
-      { label: 'Landlords & managing agents', href: '/who-we-help/landlords-and-agents' },
     ],
   },
   {
@@ -221,10 +192,17 @@ export const headlineFigures = [
   { value: '90%+', label: 'Resident satisfaction' },
 ];
 
+// Compliance figures on the homepage. Items with `tbc` need EVO to confirm the number.
+export const complianceFigures = [
+  { value: '2,000+', label: "Damp and mould cases since Awaab's Law came into effect", tbc: 'confirm number' },
+  { value: '100%', label: "Compliance with Awaab's Law emergency timescales", tbc: 'confirm number' },
+  { value: '6 to 7 days', label: 'Average damp and mould resolution', tbc: 'confirm number' },
+];
+
 // GLOBAL-10: the three primary calls to action. All go to the contact form with the
 // enquiry type pre-selected.
 export const cta = {
-  review: { label: 'Book a portfolio review', href: '/contact?enquiry=review' },
+  contact: { label: 'Contact us', href: '/contact' },
   pilot: {
     label: 'Talk about a 12-month pilot',
     href: '/contact?enquiry=pilot',
@@ -233,12 +211,6 @@ export const cta = {
 };
 
 export const banner = {
-  before: {
-    text: "Awaab's Law phase 2 starts on 30 November 2026. See how we handle damp, mould and hazards.",
-  },
-  after: {
-    text: "Awaab's Law now covers more hazards. See how we handle them.",
-  },
-  switchDate: '2026-11-30T00:00:00Z',
-  href: '/damp-and-mould',
+  text: "Awaab's Law now covers more hazards. See how we handle them.",
+  href: '/compliance/regulatory#awaabs-law',
 };

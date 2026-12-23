@@ -1,5 +1,8 @@
 import PageHero from '@/components/PageHero';
 import Blocks from '@/components/Blocks';
+import Tbc from '@/components/Tbc';
+import { CookieSettings } from '@/components/CookieConsent';
+import { StatsChoice } from '@/components/VisitorStats';
 import { privacyPolicy } from '@/data/legal';
 
 export const metadata = {
@@ -10,13 +13,7 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-// Migrated 25 September 2026. This page had been standing on production as a yellow
-// "content to be migrated" box, which for a company selling compliance is the worst
-// possible page to leave empty: a privacy notice is a UK GDPR requirement for a site
-// with a contact form, a newsletter sign-up and a resident helpdesk, and it is one of
-// the first things a housing association's procurement team opens.
-//
-// See data/legal.js for the three classes of change made to the live wording.
+// The wording is in data/legal.js. It is a draft until EVO has checked it.
 
 export default function PrivacyPolicyPage() {
   return (
@@ -30,13 +27,19 @@ export default function PrivacyPolicyPage() {
       <section className="section">
         <div className="container container--narrow">
           <article className="prose">
-            {privacyPolicy.updated && (
-              <p className="note mb-3">
-                Last updated {privacyPolicy.updated}. Evo Digital Technologies Limited is the data controller.
-                Registered with the Information Commissioner&rsquo;s Office under number ZB172988.
-              </p>
+            {privacyPolicy.updated ? (
+              <p className="note mb-3">Last updated {privacyPolicy.updated}.</p>
+            ) : (
+              <Tbc block>Draft for EVO to check. The date will be added once it is approved</Tbc>
             )}
             <Blocks body={privacyPolicy.body} />
+            <div id="cookies" className="anchor">
+              <Blocks body={privacyPolicy.cookies} />
+              <CookieSettings />
+              <Blocks body={privacyPolicy.vercel} />
+              <StatsChoice />
+            </div>
+            <Blocks body={privacyPolicy.afterCookies} />
           </article>
         </div>
       </section>

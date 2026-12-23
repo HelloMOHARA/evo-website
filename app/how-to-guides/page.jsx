@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Illustration from '@/components/Illustration';
+import ClosingCta from '@/components/ClosingCta';
 import PageHero from '@/components/PageHero';
 import AppBadges from '@/components/AppBadges';
 import { livingAppGuide, emergencyGuide } from '@/data/guides';
@@ -49,6 +50,7 @@ export default function HowToGuidesPage() {
           </div>
         </div>
       </section>
+      <ClosingCta />
     </>
   );
 }

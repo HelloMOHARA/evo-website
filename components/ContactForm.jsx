@@ -14,7 +14,7 @@ const HS_FORM = process.env.NEXT_PUBLIC_HUBSPOT_FORM_ID;
 const HS_REGION = process.env.NEXT_PUBLIC_HUBSPOT_REGION || 'eu1';
 
 export const enquiryOptions = [
-  { id: 'review', label: 'Book a portfolio review' },
+  { id: 'review', label: 'Discuss our homes and repairs' },
   { id: 'pilot', label: 'Talk about a 12-month pilot' },
   { id: 'demo', label: 'Book a demo' },
   { id: 'other', label: 'Something else' },
@@ -121,7 +121,7 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="form-status" role="status">
+      <div className="form-status" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
         <p>
           <strong>Thank you.</strong> <Tbc>form not connected yet: HubSpot portal and form IDs to be added</Tbc>
         </p>
@@ -140,11 +140,9 @@ export default function ContactForm() {
         setSubmitted(true);
       }}
     >
-      <div className="note">
-        This form is not to be used for reporting repair or maintenance issues. Residents,{' '}
-        <Link href="/residents">please go to the residents page</Link>.
-      </div>
-
+      <p className="muted mb-0">
+        <span className="req">*</span> means required
+      </p>
       <div className="field">
         <fieldset>
           <legend>
@@ -263,6 +261,10 @@ export default function ContactForm() {
         <label htmlFor="cf-comments">Anything else you would like to tell us? (optional)</label>
         <textarea className="textarea" id="cf-comments" name="comments" />
       </div>
+
+      <p className="muted mb-0">
+        We use your details to answer your enquiry. See our <Link href="/privacy-policy">privacy policy</Link>.
+      </p>
 
       <div>
         <button type="submit" className="btn btn-primary">

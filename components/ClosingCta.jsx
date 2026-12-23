@@ -1,43 +1,25 @@
 import Link from 'next/link';
+import Illustration from './Illustration';
 import { cta } from '@/data/site';
 
-// HOME-14
+// The one closing block for every page, matching the block above the footer on the
+// original evo-pm.com: invitation on the left, EVO's own drawing on the right.
 export default function ClosingCta() {
-  const options = [
-    {
-      title: 'A portfolio review',
-      body: 'Thirty minutes. We work out what repairs cost you today, all in, and what EVO would cost on the same stock. No charge, and the numbers are yours.',
-      ...cta.review,
-    },
-    {
-      title: 'A conversation about the pilot',
-      body: 'What scope would make sense on your stock, and how quickly it could be running.',
-      ...cta.pilot,
-    },
-    {
-      title: 'A demo',
-      body: 'Thirty minutes on the platform. No portfolio data needed.',
-      ...cta.demo,
-    },
-  ];
   return (
-    <section className="section section--navy" aria-labelledby="closing-title">
-      <div className="container">
-        <div className="section-head">
-          <p className="eyebrow">Get in touch</p>
-          <h2 id="closing-title">Let&apos;s look at your portfolio.</h2>
+    <section className="closing" aria-labelledby="closing-title">
+      <div className="container closing__grid">
+        <div className="closing__copy">
+          <p className="closing__strap">For landlords who care</p>
+          <h2 id="closing-title">Discover the benefits of using EVO today</h2>
+          <p>
+            Our experts are happy to provide a free demonstration of the apps and dashboard, to highlight the benefits
+            they could bring to you and your residents.
+          </p>
+          <Link href={cta.contact.href} className="btn btn-slate">
+            Get in touch
+          </Link>
         </div>
-        <div className="cta-options swipe-mobile">
-          {options.map((o, i) => (
-            <div className="cta-option" key={o.title}>
-              <h3>{o.title}</h3>
-              <p>{o.body}</p>
-              <Link href={o.href} className={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`}>
-                {o.label}
-              </Link>
-            </div>
-          ))}
-        </div>
+        <Illustration name="evo-closing" size={520} className="closing__art" />
       </div>
     </section>
   );

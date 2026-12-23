@@ -14,21 +14,25 @@ import { useRef, useState } from 'react';
 // preload="none" is kept, so nothing downloads until someone actually presses play: the
 // file is 10MB, and most visitors will never watch it.
 
-export default function VideoPlayer({ posterAlt = '', src, poster, width, height, label = 'Play the video' }) {
+export default function VideoPlayer({ posterAlt = '', src, poster, width, height, captions, label = 'Play the video' }) {
   const ref = useRef(null);
   const [started, setStarted] = useState(false);
 
   function play() {
     setStarted(true);
     // The element only exists once started, so wait a tick for React to render it.
-    requestAnimationFrame(() => ref.current?.play());
+    requestAnimationFrame(() => {
+      ref.current?.focus();
+      ref.current?.play();
+    });
   }
 
   return (
     <div className="ev3-player" style={{ aspectRatio: `${width} / ${height}` }}>
       {started ? (
-        <video ref={ref} controls autoPlay playsInline poster={poster} width={width} height={height}>
+        <video ref={ref} tabIndex={0} aria-label={label.replace(/^Play the /, 'The ')} controls autoPlay playsInline poster={poster} width={width} height={height}>
           <source src={src} type="video/mp4" />
+          {captions && <track kind="captions" src={captions} srcLang="en-GB" label="English" default />}
           Your browser cannot play this video.
         </video>
       ) : (

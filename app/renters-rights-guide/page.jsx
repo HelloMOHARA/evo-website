@@ -17,7 +17,7 @@ export default function RentersRightsGuidePage() {
         eyebrow="Free guide for landlords"
         title="The Landlords Guide to the Renters Rights Act."
         lead="Sign up to our mailing list to stay up to date with industry news, legislative changes, events and comment, and receive a free copy of our Landlords Guide to the Renters Rights Act. You can unsubscribe at any time."
-        crumbs={[{ href: '/who-we-help/landlords-and-agents', label: 'Landlords & managing agents' }, { label: 'Renters Rights Act guide' }]}
+        crumbs={[{ label: 'Renters Rights Act guide' }]}
       />
       <section className="section">
         <div className="container">
@@ -36,9 +36,9 @@ export default function RentersRightsGuidePage() {
               </div>
               <div className="card card--grey">
                 <h2 style={{ fontSize: '1.15rem' }}>Repairs and compliance, taken off your hands</h2>
-                <p>See how EVO works for private landlords, from one fixed monthly price per home.</p>
-                <Link href="/who-we-help/landlords-and-agents" className="text-link">
-                  EVO for private landlords
+                <p>See how EVO manages repairs for one fixed monthly price per home.</p>
+                <Link href="/how-it-works" className="text-link">
+                  How EVO works
                 </Link>
               </div>
             </aside>

@@ -4,7 +4,6 @@ import Image from 'next/image';
 export default function Photo({
   src,
   alt,
-  caption,
   width,
   height,
   priority = false,
@@ -14,7 +13,6 @@ export default function Photo({
   return (
     <figure className="photo">
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} style={style} />
-      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

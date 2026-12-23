@@ -22,8 +22,8 @@ export default function SocialSectorPage({ eyebrow, title, lead, crumbLabel, lea
         crumbs={[{ href: '/sectors', label: 'Who we help' }, { label: crumbLabel }]}
       >
         <div className="btn-row">
-          <Link href={cta.review.href} className="btn btn-primary">
-            {cta.review.label}
+          <Link href={cta.contact.href} className="btn btn-primary">
+            {cta.contact.label}
           </Link>
           <Link href="/pricing" className="btn btn-secondary">
             See plans and pricing
@@ -67,7 +67,7 @@ export default function SocialSectorPage({ eyebrow, title, lead, crumbLabel, lea
                 Damp and mould follows its own defined process, from the first report to the final check, so you can
                 show what was done and when against the Awaab&apos;s Law timescales.
               </p>
-              <Link href="/damp-and-mould" className="text-link">
+              <Link href="/compliance/regulatory#damp-and-mould" className="text-link">
                 How we handle damp and mould
               </Link>
             </div>

@@ -36,7 +36,7 @@ export const faqs = {
       q: 'How do I report damp or mould?',
       a: 'Report it in the EVO Living App. Choose the category, describe what you can see and add a photo. You will get a reference number straight away. If you cannot use the app, call us.',
       contactLine: true,
-      link: { href: '/damp-and-mould', label: 'How we handle damp and mould' },
+      link: { href: '/residents#damp-and-mould', label: 'Damp and mould advice' },
     },
     {
       q: 'How do I request an emergency response?',

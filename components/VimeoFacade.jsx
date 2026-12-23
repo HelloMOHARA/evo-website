@@ -6,7 +6,7 @@ import { PlayIcon } from './Icons';
 // Click-to-load Vimeo player (brief HOME-03): nothing loads from Vimeo until the
 // visitor presses play, which protects page speed. No autoplay on page load.
 // Captions are switched on with texttrack=en (upload captions or an SRT in Vimeo).
-export default function VimeoFacade({ vimeoId, title, poster, rounded = false }) {
+export default function VimeoFacade({ vimeoId, title, poster, rounded = false, posterHasPlay = false }) {
   const [playing, setPlaying] = useState(false);
   if (playing) {
     return (
@@ -14,6 +14,7 @@ export default function VimeoFacade({ vimeoId, title, poster, rounded = false })
         <iframe
           src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&texttrack=en&dnt=1&title=0&byline=0&portrait=0`}
           title={title}
+          ref={(el) => el?.focus()}
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
         />
@@ -35,10 +36,12 @@ export default function VimeoFacade({ vimeoId, title, poster, rounded = false })
           style={{ width: 70, height: 'auto', margin: '0 auto', position: 'absolute', top: 24, left: 24, opacity: 0.9 }}
         />
       )}
-      <span className="video-facade__play">
-        <PlayIcon />
-      </span>
-      <span className="video-facade__label">Play video: {title}</span>
+      {!posterHasPlay && (
+        <span className="video-facade__play">
+          <PlayIcon />
+        </span>
+      )}
+      <span className={posterHasPlay ? 'visually-hidden' : 'video-facade__label'}>Play video: {title}</span>
     </button>
   );
 }

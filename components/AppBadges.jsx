@@ -11,11 +11,11 @@ export default function AppBadges({ app = 'living' }) {
         href={a.appStore}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Download ${label} on the App Store`}
       >
         <AppleIcon />
         <span>
-          <small>Download on the</small>App Store
+          <small>Download on the</small> App Store
+          <span className="visually-hidden">: {label}</span>
         </span>
       </a>
       <a
@@ -23,11 +23,11 @@ export default function AppBadges({ app = 'living' }) {
         href={a.googlePlay}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Get ${label} on Google Play`}
       >
         <PlayStoreIcon />
         <span>
-          <small>Get it on</small>Google Play
+          <small>Get it on</small> Google Play
+          <span className="visually-hidden">: {label}</span>
         </span>
       </a>
     </div>

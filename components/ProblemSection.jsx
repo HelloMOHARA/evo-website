@@ -21,7 +21,7 @@ const context = [
     label: "Awaab's Law, phase 2",
     head: 'And you have to prove it.',
     body: 'Fixed timescales extend beyond damp and mould to further hazards including excess cold and heat, fire, electrical and structural. Meeting them is one job. Evidencing them is another.',
-    link: { href: '/damp-and-mould', label: 'How we handle damp, mould and hazards' },
+    link: { href: '/compliance/regulatory#damp-and-mould', label: 'How we handle damp, mould and hazards' },
   },
   {
     value: '£10bn',

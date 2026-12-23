@@ -57,7 +57,7 @@ export default function CaseStudiesPage() {
         <p className="mt-3 mb-0">
           We look after around 6,000 homes for housing associations, local authorities, charities and institutional
           landlords.{' '}
-          <Link href="/about#trust" className="text-link">
+          <Link href="/#clients" className="text-link">
             See who we work with
           </Link>
         </p>
@@ -120,7 +120,6 @@ export default function CaseStudiesPage() {
             <Photo
               src="/images/photos/ids-resident-engagement-day.webp"
               alt="EVO and IDS staff at the IDS resident engagement day, Navarino Mansions"
-              caption="IDS resident engagement day, Navarino Mansions."
               width={1000}
               height={1333}
               sizes="(min-width: 900px) 42vw, 100vw"
@@ -224,7 +223,7 @@ export default function CaseStudiesPage() {
       {/* The "What changed." section that sat here was a heading and one sentence - a whole
           screen of scrolling for a line that belongs next to the figures it summarises. It
           is now the closing line of the "where they are now" column above. */}
-      <section className="section" aria-labelledby="ids-voices">
+      <section className="section" aria-label="What IDS says about EVO">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">IDS, eighteen months later</p>
@@ -271,7 +270,6 @@ export default function CaseStudiesPage() {
             <Photo
               src="/images/photos/ids-evo-housing-executive-awards-2025.webp"
               alt="The IDS and EVO teams on stage with their award at the Housing Executive Awards 2025"
-              caption="IDS and EVO at the Housing Executive Awards 2025."
               width={1128}
               height={663}
               sizes="(min-width: 880px) 46vw, 100vw"
@@ -329,7 +327,6 @@ export default function CaseStudiesPage() {
             <Photo
               src="/images/photos/evo-bd-reside-team.webp"
               alt="The EVO and B&D Reside teams together outdoors, many wearing pink B&D Reside t-shirts"
-              caption="EVO and the B&D Reside team."
               width={1285}
               height={704}
               sizes="(min-width: 900px) 42vw, 100vw"

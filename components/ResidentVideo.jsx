@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import VideoPlayer from './VideoPlayer';
+import Tbc from './Tbc';
+import { residentTranscript } from '@/data/residentTranscript';
 import Image from 'next/image';
 
 // The resident vox pop reel, replacing the three empty video testimonial slots.
@@ -27,6 +29,7 @@ export default function ResidentVideo() {
           <figure className="ev3-voxpop-player">
             <VideoPlayer
               src="/video/evo-resident-voxpop.mp4"
+              captions="/video/evo-resident-voxpop.vtt"
               poster="/images/photos/evo-resident-voxpop-poster.webp"
               posterAlt="An EVO resident talking to camera about getting a repair done"
               width={720}
@@ -36,22 +39,28 @@ export default function ResidentVideo() {
           </figure>
 
           <div>
-            <p className="eyebrow">In their words</p>
-            <h2 id="voxpop-title">Ask the people who live there.</h2>
-            <p className="lead">
-              Residents in their own kitchens and doorways, talking about reporting a repair on the EVO Living App. Not
-              a scripted case study. We asked, and this is what they said.
-            </p>
+            <h2 id="voxpop-title">Residents talking about their EVO repairs experience</h2>
+            <p className="lead">We asked, and this is what they said.</p>
             <p>
-              Resident satisfaction is one of the Tenant Satisfaction Measures you are reported against, and repairs is
-              the part of it residents feel most directly. It is also the part of a supplier&rsquo;s pitch you can check
-              for yourself, which is why it is here rather than in a slide.
+              Resident satisfaction is one of the Tenant Satisfaction Measures that housing providers must report on.
             </p>
             <p className="mb-0">
               <Link href="/residents" className="text-link">
                 What residents get
               </Link>
             </p>
+            <details className="transcript">
+              <summary>Read the transcript</summary>
+              {!residentTranscript.checked && <Tbc>captions and transcript to be checked against the video</Tbc>}
+              <p>{residentTranscript.intro}</p>
+              {residentTranscript.parts.map((p) => (
+                <div key={p.question}>
+                  <p className="transcript__q">{p.question}</p>
+                  <p>{p.answer}</p>
+                </div>
+              ))}
+              <p className="mb-0">{residentTranscript.outro}</p>
+            </details>
           </div>
         </div>
       </div>

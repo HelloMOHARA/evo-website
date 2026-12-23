@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ClosingCta from '@/components/ClosingCta';
 import PageHero from '@/components/PageHero';
 import InsightsList from '@/components/InsightsList';
 import { sortedInsights, insightTags } from '@/data/insights';
@@ -36,6 +37,7 @@ export default function InsightsPage() {
           <InsightsList articles={sortedInsights()} tags={insightTags.filter((t) => t !== 'Newsletters')} />
         </div>
       </section>
+      <ClosingCta />
     </>
   );
 }

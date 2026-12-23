@@ -27,6 +27,7 @@ function groupChildren(children) {
 export default function Header() {
   const pathname = usePathname() || '/';
   const [open, setOpen] = useState(false);
+  const [shut, setShut] = useState(false); // Escape hides the desktop drop-downs
 
   // Closing the menu on a route change is the BACKSTOP, not the mechanism. Sam, 28 September:
   // "on the phone, when i clicked compliance, it didnt open the page straight away (i had to
@@ -57,7 +58,13 @@ export default function Header() {
           <img src="/images/brand/evo-logo-horizontal.svg" alt="EVO" width="75" height="34" />
         </Link>
 
-        <nav className="main-nav" aria-label="Main">
+        <nav
+          className={`main-nav ${shut ? 'is-shut' : ''}`}
+          aria-label="Main"
+          onKeyDown={(e) => setShut(e.key === 'Escape')}
+          onMouseLeave={() => setShut(false)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setShut(false)}
+        >
           <ul>
             {mainNav.map((item) => (
               <li key={item.href}>
@@ -103,8 +110,8 @@ export default function Header() {
           )}
         </div>
 
-        <Link href={cta.review.href} className="btn btn-primary btn-small header-cta">
-          {cta.review.label}
+        <Link href={cta.contact.href} className="btn btn-primary btn-small header-cta">
+          {cta.contact.label}
         </Link>
 
         <button
@@ -158,8 +165,8 @@ export default function Header() {
               )
             )}
           </div>
-          <Link href={cta.review.href} className="btn btn-primary" onClick={closeMenu}>
-            {cta.review.label}
+          <Link href={cta.contact.href} className="btn btn-primary" onClick={closeMenu}>
+            {cta.contact.label}
           </Link>
         </nav>
       )}

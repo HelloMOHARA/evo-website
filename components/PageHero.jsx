@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import Illustration from './Illustration';
 
 // Every interior page hero. `image` turns it into the same two-column shape as the
 // homepage hero: copy on the left, a photograph on the right, with an optional caption
@@ -13,11 +14,10 @@ export default function PageHero({
   children,
   navy = false,
   image,
+  art,
   imageAlt,
   imageWidth = 1400,
   imageHeight = 787,
-  caption,
-  captionLabel,
   priority = false,
 }) {
   const inner = (
@@ -43,6 +43,17 @@ export default function PageHero({
     </>
   );
 
+  if (art) {
+    return (
+      <section className="page-hero page-hero--split">
+        <div className="container page-hero__grid">
+          <div className="page-hero__copy">{inner}</div>
+          <Illustration name={art} size={400} priority />
+        </div>
+      </section>
+    );
+  }
+
   if (!image) {
     return (
       <section className={`page-hero ${navy ? 'page-hero--navy' : ''}`}>
@@ -65,12 +76,6 @@ export default function PageHero({
               priority={priority}
               sizes="(min-width: 960px) 44vw, 92vw"
             />
-            {caption && (
-              <figcaption>
-                {captionLabel && <span>{captionLabel}</span>}
-                <strong>{caption}</strong>
-              </figcaption>
-            )}
           </figure>
         </div>
       </div>
