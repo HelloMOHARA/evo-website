@@ -14,17 +14,16 @@ export default function AskEva() {
         <div>
           <div className="eva-title">
             <img src="/images/brand/eva.svg" alt="" width="94" height="62" />
-            <h2 id="eva-title">Ask Eva, our AI assistant</h2>
+            <h2 id="eva-title">Ask EVA, our AI assistant</h2>
           </div>
           <p className="lead">
-            Eva is built into the EVO MARS platform. Ask a question about your homes or repairs in everyday English and
-            choose how you want the answer, from a short summary to a graph or an Excel file.
+            EVA is built into the EVO MARS platform. Ask a question about your homes or repairs. You can also create
+            your own dashboards, using the widgets and KPIs that are important to your organisation.
           </p>
-          <p>You can also create your own dashboards, using the widgets and KPIs that matter to your organisation.</p>
         </div>
         <div className="eva-demo">
           <Laptop />
-          <p className="eva-demo__label">Questions you could ask Eva</p>
+          <p className="eva-demo__label">Questions you could ask EVA</p>
           <ul className="eva-demo__list">
             {QUESTIONS.map((q) => (
               <li key={q}>{q}</li>

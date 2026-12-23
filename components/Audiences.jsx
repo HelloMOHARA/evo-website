@@ -35,10 +35,10 @@ export const audiences = [
       'Asset data and enriched property records',
       'Full audit trail',
       'Dashboards you can customise',
-      'Eva, our AI assistant',
+      'EVA, our AI assistant',
     ],
     laptop: true,
-    more: 'Ask Eva any question about your data in everyday English, and get the answer in the format you need, such as a graph or an Excel file.',
+    more: 'Ask EVA any question about your data in everyday English, and get the answer in the format you need, such as a graph or an Excel file.',
   },
   {
     id: 'trades',
