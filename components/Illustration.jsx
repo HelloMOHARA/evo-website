@@ -35,6 +35,7 @@ export default function Illustration({ name, size = 320, decorative = true, clas
         height={art.height}
         sizes={`(max-width: 560px) 45vw, ${size}px`}
         priority={priority}
+        unoptimized={art.file.endsWith('.svg')}
       />
     </div>
   );

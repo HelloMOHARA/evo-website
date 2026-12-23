@@ -132,7 +132,7 @@ export const managedTechnologyFeatures = [
   {
     group: 'Platform features',
     items: [
-      'Cloud digital dashboard',
+      'EVO MARS platform, in the cloud',
       'Secure document storage, 2GB per home',
       'Repair and compliance service history',
       'Smart key exchange',

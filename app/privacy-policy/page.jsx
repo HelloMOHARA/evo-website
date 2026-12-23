@@ -19,7 +19,6 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Legal"
         title="Privacy policy"
         lead="How EVO collects, uses and stores personal data, and the rights you have over it."
         crumbs={[{ label: 'Privacy policy' }]}

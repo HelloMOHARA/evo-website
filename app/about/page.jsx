@@ -9,7 +9,7 @@ import Team from '@/components/Team';
 export const metadata = {
   title: 'About EVO | Repairs for landlords who care',
   description:
-    'EVO was developed for landlords who care. Read why we do it, how the EVO apps and dashboard work together, and meet the board and team.',
+    'EVO was developed for landlords who care. Read why we do it, how the EVO apps and MARS platform work together, and meet the board and team.',
   alternates: { canonical: '/about' },
 };
 
@@ -29,7 +29,7 @@ const PRODUCTS = [
     alt: 'The EVO Trades App home screen',
   },
   {
-    name: 'EVO Dashboard (MARS)',
+    name: 'EVO MARS platform',
     who: 'For landlords',
     body: 'Landlords see every repair, certificate and property record in one place, updated as the work happens.',
   },
@@ -39,7 +39,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About EVO"
         title="For landlords who care"
         lead="EVO was developed for landlords who want to make a real difference to their residents’ lives, and to give them and their families a safe, decent home for the long term."
         crumbs={[{ label: 'About' }]}

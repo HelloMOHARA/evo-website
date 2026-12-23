@@ -22,7 +22,6 @@ export default function TermsOfUsePage() {
   return (
     <>
       <PageHero
-        eyebrow="Legal"
         title="Terms of use"
         lead="The terms on which you may use the EVO website and platform."
         crumbs={[{ label: 'Terms of use' }]}

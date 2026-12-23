@@ -47,11 +47,12 @@ export default async function InsightPage({ params }) {
   return (
     <>
       <PageHero
-        eyebrow={[formatDate(a.date), a.tags?.[0]].filter(Boolean).join(' · ') || 'Insights'}
         title={a.title}
         lead={a.excerpt}
         crumbs={[{ href: '/insights', label: 'Insights' }, { label: a.title }]}
-      />
+      >
+        <p className="article-date">{[formatDate(a.date), a.tags?.[0]].filter(Boolean).join(' · ')}</p>
+      </PageHero>
       <section className="section">
         <div className="container">
           <article className="prose">

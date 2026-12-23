@@ -44,7 +44,6 @@ export default async function FaqPage({ params }) {
   return (
     <>
       <PageHero
-        eyebrow="FAQs"
         title={`Frequently asked questions: ${cat.label.toLowerCase()}`}
         crumbs={[{ label: 'FAQs' }, { label: cat.label }]}
       />

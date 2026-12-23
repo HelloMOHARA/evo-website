@@ -63,27 +63,3 @@ export const emergencyGuide = {
 };
 
 // C.3 The full EVO process (How it works graphic)
-export const fullJourney = [
-  { who: 'Resident', text: 'Residents download the EVO Living App and are verified.' },
-  { who: 'Resident', text: 'Residents can open documents and FAQs that help them understand their home.' },
-  { who: 'Resident', text: 'Repairs are reported quickly and easily, as they happen.' },
-  {
-    who: 'EVO',
-    text: 'The repair is approved, the resident picks appointment slots, and the job is matched to the next available, suitably qualified tradesperson.',
-  },
-  {
-    who: 'EVO',
-    text: 'A video call may be set up to resolve the issue remotely, or to help the resident fix it themselves.',
-  },
-  {
-    who: 'Trades',
-    text: 'The tradesperson accepts the job in the EVO Trades App and sends arrival updates to the resident on the day.',
-  },
-  {
-    who: 'Trades',
-    text: 'When the job is done, the tradesperson adds completion notes, photos and video, so there is a clear record of the work.',
-  },
-  { who: 'EVO', text: "The job goes through EVO's quality checks and is signed off." },
-  { who: 'EVO', text: "EVO's customer satisfaction team surveys the resident on how the job was handled." },
-  { who: 'Landlord', text: 'The landlord sees all job data, management information and KPIs in the EVO Dashboard.' },
-];

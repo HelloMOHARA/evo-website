@@ -32,7 +32,7 @@ export default function VideoPlayer({ posterAlt = '', src, poster, width, height
       {started ? (
         <video ref={ref} tabIndex={0} aria-label={label.replace(/^Play the /, 'The ')} controls autoPlay playsInline poster={poster} width={width} height={height}>
           <source src={src} type="video/mp4" />
-          {captions && <track kind="captions" src={captions} srcLang="en-GB" label="English" default />}
+          {captions && <track kind="captions" src={captions} srcLang="en-GB" label="English" />}
           Your browser cannot play this video.
         </video>
       ) : (

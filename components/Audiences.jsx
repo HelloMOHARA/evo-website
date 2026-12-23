@@ -9,105 +9,84 @@ export const audiences = [
     label: 'For residents',
     product: 'EVO Living App',
     anchor: 'living-app',
-    lead: 'A repair reported in half a minute, and the resident told what is happening until it is done.',
+    lead: 'A mobile app that lets residents report issues quickly and easily.',
     points: [
       'Report a problem in under 30 seconds',
-      'Real-time job tracking and messaging',
-      'Phone, WhatsApp or email for residents who prefer them',
-      '24/7 emergency response',
+      'Real-time job updates and messaging',
+      'FAQs and document storage',
+      'Report an emergency',
     ],
     img: '/images/app/living-app-home-framed.webp',
     w: 652,
     h: 1271,
     alt: 'EVO Living App home screen with Report a problem and Emergency buttons',
-    more: 'Residents can also open documents, user guides and FAQs about their home, and see their past and upcoming appointments.',
-    links: [
-      { href: '/residents', label: 'The residents hub' },
-      { href: '/how-to-guides/using-the-evo-living-app', label: 'How to use the EVO Living App' },
-    ],
+    more: 'Residents can see their past and upcoming appointments, and can phone, WhatsApp or email us if they prefer.',
+    link: { href: '/residents', label: 'Residents hub' },
   },
   {
-    id: 'dashboard',
+    id: 'mars',
     label: 'For landlords and property managers',
-    product: 'EVO Dashboard',
-    anchor: 'dashboard',
+    product: 'EVO MARS platform',
+    anchor: 'mars',
     lead: 'A single place for property data, compliance, repairs and full service history.',
     points: [
       'Real-time visibility on every job',
       'Combined compliance and repairs view',
       'Asset data and enriched property records',
-      'Digital billing and audit trail',
+      'Full audit trail',
+      'Dashboards you can customise',
+      'Eva, our AI assistant',
     ],
     laptop: true,
-    alt: 'The EVO Dashboard showing a property record with details, location map and property attributes',
-    more: 'Clients log in to the Dashboard at app.evo-pm.com, where it is labelled MARS. It holds the property record, the compliance position and the full service history alongside the live jobs.',
-    links: [{ href: '/compliance', label: 'What the compliance view covers' }],
+    more: 'Ask Eva any question about your data in everyday English, and get the answer in the format you need, such as a graph or an Excel file.',
   },
   {
     id: 'trades',
-    label: 'For accredited trades',
+    label: 'For trades',
     product: 'EVO Trades App',
     anchor: 'trades-app',
-    lead: 'Skill-based job assignment with full property context, boosting first-time fix and accountability.',
+    lead: 'Uber-style job matching, with full property and job information.',
     points: [
-      'Skill-matched job dispatch',
-      'Detailed access and service history',
-      'Live updates back to residents',
-      'A vetted, ISO-accredited network',
+      'Jobs matched to skills and area',
+      'Access details and service history',
+      'Real-time job updates and messaging',
+      'An accredited and vetted trades network',
     ],
     img: '/images/app/trades-app-home-framed.webp',
     w: 652,
     h: 1271,
     alt: 'EVO Trades App home screen with new, upcoming and completed jobs',
-    more: 'Tradespeople are offered jobs that match their trade, area and availability, with the access details and service history included.',
-    links: [{ href: '/trades', label: 'Join the trades network' }],
+    more: 'Tradespeople are given jobs, not quotes, in the area they work in. Full access details and property history give them the best chance of resolving the issue first time.',
+    link: { href: '/trades', label: 'Trades hub' },
   },
 ];
 
 export default function Audiences() {
   return (
-    <div className="grid-3 swipe-mobile">
+    <div className="tech">
       {audiences.map((a) => (
-        <article
-          className="card card--shadow"
-          id={a.anchor}
-          key={a.id}
-          style={{ display: 'flex', flexDirection: 'column' }}
-        >
-          <div
-            style={{ height: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}
-          >
+        <article className="tech__item" id={a.anchor} key={a.id}>
+          <div className="tech__pic">
             {a.laptop ? (
-              <div style={{ width: '100%', maxWidth: 300 }}>
-                <Laptop alt={a.alt} sizes="300px" />
-              </div>
+              <Laptop sizes="320px" />
             ) : (
-              <Image
-                src={a.img}
-                alt={a.alt}
-                width={a.w}
-                height={a.h}
-                style={{ maxHeight: 220, width: 'auto' }}
-                sizes="(min-width: 1000px) 30vw, 60vw"
-              />
+              <Image src={a.img} alt={a.alt} width={a.w} height={a.h} sizes="150px" />
             )}
           </div>
-          <p className="eyebrow">{a.label}</p>
           <h3>{a.product}</h3>
+          <p className="tech__for">{a.label}</p>
           <p>{a.lead}</p>
           <ul className="tick-list tick-list--compact">
             {a.points.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
-          {a.more && <p>{a.more}</p>}
-          <p className="mb-0" style={{ marginTop: 'auto' }}>
-            {a.links.map((l) => (
-              <Link key={l.href} href={l.href} className="text-link" style={{ display: 'block' }}>
-                {l.label}
-              </Link>
-            ))}
-          </p>
+          <p>{a.more}</p>
+          {a.link && (
+            <Link href={a.link.href} className="btn btn-primary">
+              {a.link.label}
+            </Link>
+          )}
         </article>
       ))}
     </div>

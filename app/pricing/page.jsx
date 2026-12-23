@@ -16,7 +16,6 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Plans and pricing"
         title="A repairs service on a fixed-price subscription"
         lead="Choose a plan that covers repairs up to a set value. EVO manages each repair from the digital report to completion, and all work has a 12-month warranty."
         crumbs={[{ label: 'Plans and pricing' }]}

@@ -1,8 +1,5 @@
 import Link from 'next/link';
 import VideoPlayer from './VideoPlayer';
-import Tbc from './Tbc';
-import { residentTranscript } from '@/data/residentTranscript';
-import Image from 'next/image';
 
 // The resident vox pop reel, replacing the three empty video testimonial slots.
 //
@@ -40,27 +37,14 @@ export default function ResidentVideo() {
 
           <div>
             <h2 id="voxpop-title">Residents talking about their EVO repairs experience</h2>
-            <p className="lead">We asked, and this is what they said.</p>
-            <p>
-              Resident satisfaction is one of the Tenant Satisfaction Measures that housing providers must report on.
+            <p className="lead">
+              Residents tell us, in their own homes, what it is like to report a repair with EVO and have it fixed.
             </p>
             <p className="mb-0">
               <Link href="/residents" className="text-link">
-                What residents get
+                Visit the residents hub
               </Link>
             </p>
-            <details className="transcript">
-              <summary>Read the transcript</summary>
-              {!residentTranscript.checked && <Tbc>captions and transcript to be checked against the video</Tbc>}
-              <p>{residentTranscript.intro}</p>
-              {residentTranscript.parts.map((p) => (
-                <div key={p.question}>
-                  <p className="transcript__q">{p.question}</p>
-                  <p>{p.answer}</p>
-                </div>
-              ))}
-              <p className="mb-0">{residentTranscript.outro}</p>
-            </details>
           </div>
         </div>
       </div>

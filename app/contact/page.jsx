@@ -6,7 +6,7 @@ import { contact, company } from '@/data/site';
 
 export const metadata = {
   title: 'Contact EVO',
-  description: 'Contact EVO about repairs and maintenance for your homes, a pilot or a demonstration of the apps and dashboard.',
+  description: 'Contact EVO about repairs and maintenance for your homes, a pilot or a demonstration of the apps and the EVO MARS platform.',
   alternates: { canonical: '/contact' },
 };
 
@@ -14,7 +14,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Contact us"
         lead="Tell us a little about your homes and we will come back to you."
         crumbs={[{ label: 'Contact' }]}

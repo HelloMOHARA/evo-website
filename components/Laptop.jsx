@@ -5,7 +5,7 @@ import Image from 'next/image';
 // with a new 16:10 screenshot (ideally 1600 x 1000 or larger) and update width/height below.
 export default function Laptop({
   src = '/images/app/evo-dashboard-screen.webp',
-  alt = 'The EVO Dashboard showing a property record with details, location map and property attributes',
+  alt = 'The EVO MARS platform showing a property record with details, location map and property attributes',
   width = 810,
   height = 506,
   priority = false,

@@ -15,7 +15,6 @@ export default function CompliancePage() {
   return (
     <>
       <PageHero
-        eyebrow="Compliance"
         title="Compliance support for housing providers"
         lead="EVO carries out statutory checks in homes and blocks, and holds the evidence you need for regulatory compliance."
         crumbs={[{ label: 'Compliance' }]}

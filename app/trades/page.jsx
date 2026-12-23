@@ -56,7 +56,6 @@ export default function TradesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Trades network"
         title="No more quotes. Just real jobs, paid within 14 days."
         lead="Join our trades network to help support local housing associations, Councils and Build to Rent providers. Select the area you want to work in, qualify your skills through the EVO PQQ and start receiving jobs."
         crumbs={[{ label: 'Trades' }]}

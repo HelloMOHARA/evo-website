@@ -24,7 +24,6 @@ export default function GuidePage({ guide, imagePrefix, emergencyPanel = false, 
   return (
     <>
       <PageHero
-        eyebrow="How-to guide"
         title={guide.title}
         lead={guide.intro}
         crumbs={[

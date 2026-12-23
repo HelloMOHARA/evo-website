@@ -15,7 +15,6 @@ export default function InsightsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Insights"
         title="Insights"
         lead="Repairs, compliance, damp and mould, and what is changing for landlords."
         crumbs={[{ label: 'Insights' }]}

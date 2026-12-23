@@ -31,7 +31,7 @@ export default function EveryPlan() {
           <p>Residents report, choose a slot, follow the trade on the way and rate the job.</p>
         </div>
         <div className="ev2-ep">
-          <strong>The EVO Dashboard</strong>
+          <strong>The EVO MARS platform</strong>
           <p>Every job across every property, live, with history, invoices and reports.</p>
         </div>
         <div className="ev2-ep">

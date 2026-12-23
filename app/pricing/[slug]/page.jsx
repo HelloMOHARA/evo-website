@@ -147,7 +147,6 @@ export default async function CoverPage({ params }) {
   return (
     <>
       <PageHero
-        eyebrow={plan ? 'Repair plan' : 'Optional cover'}
         title={item.name}
         lead={plan ? plan.summary : addon.summary}
         crumbs={[{ href: '/pricing', label: 'Plans and pricing' }, { label: item.name }]}

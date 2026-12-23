@@ -84,7 +84,6 @@ export default function ResidentsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Residents"
         title="Report a repair in under 30 seconds"
         lead="EVO puts residents at the heart of every repair. Report a problem in the EVO Living App at any time, and choose an appointment that suits you."
         crumbs={[{ label: 'Residents' }]}

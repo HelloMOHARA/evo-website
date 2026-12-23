@@ -33,7 +33,6 @@ export default function StatutoryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Statutory compliance"
         title="Safety checks in the home and the block"
         lead="EVO arranges the inspection, issues the certificate and manages any follow-on work, with the records kept against each property."
         crumbs={[{ href: '/compliance', label: 'Compliance' }, { label: 'Statutory' }]}

@@ -58,7 +58,6 @@ export default function RegulatoryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Regulatory compliance"
         title="Evidence for the regulator, ready when you need it"
         lead="EVO delivers repairs to the timescales that apply and records the evidence as the work happens. The legal duty stays with the housing provider."
         crumbs={[{ href: '/compliance', label: 'Compliance' }, { label: 'Regulatory' }]}

@@ -54,7 +54,7 @@
      because it is the answer to "we need white on orange AND we need it to pass", and it would
      otherwise have to be worked out again from scratch. Do not apply it without asking him. */
   --orange-deep: #c74800;
-  --orange-soft: #fff2e8;
+  --orange-soft: #f3f6f8;
   --orange-dark: #b34700;
   /* MEASURED OFF THE LIVE evo-pm.com, 28 September 2026. --navy-deep is the brand navy:
      headings, dark bands, and the colour the illustrations are drawn in. --navy is the
@@ -85,9 +85,9 @@
   --on-navy-quiet: #c8cfd5;
   /* For type that must be darker than the brand grey without being a heading. 8.2:1. */
   --ink-strong: #3c5265;
-  --grey-50: #fbf8f5;
-  --grey-100: #f3ede7;
-  --line: #e6dcd3;
+  --grey-50: #f8f8f8;
+  --grey-100: #eef1f3;
+  --line: #dfe4e8;
   --white: #ffffff;
   /* Text used ON a bright orange field. White small text on #ff6600 is only 2.9:1,
      so anything under 18.66px bold uses this instead: 5.3:1 on the same orange, and
@@ -8623,9 +8623,426 @@ html.is-asking-cookies body {
   }
 }
 
-/* A heading that runs the full width of the page, in line with the content under it.
-   The intro text below it keeps its shorter line, which is easier to read. */
-.section-head--full,
-.section-head--full h2 {
+/* ==================================================================================
+   23 December 2026: Steve's second review. Less "AI", more EVO. White pages, EVO's orange
+   block and curved panels from the original evo-pm.com, one look for every section.
+   ================================================================================== */
+
+/* Headings and intros run the full width of the page */
+.section-head,
+.section-head h2,
+.section-head h2.h2--wide,
+.section-head .lead,
+.challenges + .lead {
   max-width: none;
+}
+
+/* The orange block behind the picture at the top of a page */
+.home-hero,
+.page-hero {
+  background: var(--white);
+  border-bottom: 0;
+}
+.home-hero,
+.page-hero--split {
+  overflow: hidden;
+  padding: 0;
+}
+.home-hero__grid,
+.page-hero--split .page-hero__grid {
+  padding-block: clamp(28px, 4vw, 56px);
+}
+.home-hero h1 em,
+.page-hero h1 em {
+  font-style: normal;
+  color: #fa6400;
+}
+.home-hero h1,
+.page-hero--split h1 {
+  max-width: none;
+}
+.home-hero__awards {
+  margin: 28px 0 0;
+}
+.hero-art {
+  position: relative;
+}
+.hero-art::before {
+  content: '';
+  position: absolute;
+  left: 62%;
+  right: -100vw;
+  top: -400px;
+  bottom: -20px;
+  background: var(--orange);
+  border-radius: 0 0 0 56px;
+}
+.hero-art > * {
+  position: relative;
+}
+.hero-art .brand-circle {
+  aspect-ratio: auto;
+}
+.hero-art .brand-circle img {
+  height: auto;
+}
+.article-date {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* Curved panels that run off one side of the page */
+.brand-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: clamp(12px, 2vw, 28px) 0;
+  background: var(--grey-50);
+}
+.brand-panel--left::before {
+  right: max(20px, 9vw);
+  border-radius: 0 56px 56px 0;
+}
+.brand-panel--sky::before {
+  left: max(0px, calc(50vw - 640px));
+  border-radius: 56px 0 0 56px;
+  background: var(--sky);
+}
+.brand-panel {
+  padding-block: clamp(52px, 6vw, 92px);
+}
+@media (max-width: 859px) {
+  .brand-panel--left::before {
+    right: 0;
+  }
+  .brand-panel--sky::before {
+    left: 0;
+  }
+}
+.brand-panel .btn {
+  margin-top: 8px;
+}
+
+/* Explainer film: small, over the edge of the panel */
+.explainer {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(28px, 4vw, 52px);
+}
+.explainer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vw 0 22%;
+  background: var(--grey-50);
+  border-radius: 56px 0 0 56px;
+}
+section:has(> .explainer) {
+  overflow: hidden;
+}
+@media (min-width: 860px) {
+  .explainer {
+    grid-template-columns: 420px 1fr;
+  }
+}
+@media (max-width: 859px) {
+  .explainer::before {
+    inset: 0 -20px;
+    border-radius: 0;
+  }
+  .explainer .video-facade,
+  .explainer .video-frame {
+    max-width: 420px;
+  }
+}
+
+/* Eva, the AI assistant */
+.eva-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.eva-title img {
+  width: 84px;
+  height: auto;
+  flex: none;
+}
+.eva-title h2 {
+  margin: 0;
+}
+.brand-panel--sky p,
+.brand-panel--sky .lead {
+  color: var(--navy);
+}
+.eva-demo .laptop {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.eva-demo__label {
+  margin: 20px 0 10px;
+  font-weight: 700;
+}
+.eva-demo__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.eva-demo__list li {
+  padding: 10px 18px;
+  background: var(--white);
+  color: var(--navy-deep);
+  font-weight: 600;
+  border-radius: 20px 20px 20px 4px;
+}
+
+/* Client logos sit on their own, with a little more room */
+.ev3-logoband {
+  padding-block: clamp(28px, 3.4vw, 48px);
+}
+
+/* How it works: the technology */
+.tech {
+  display: grid;
+  gap: 48px 40px;
+}
+@media (min-width: 900px) {
+  .tech {
+    grid-template-columns: 1fr 1.25fr 1fr;
+  }
+}
+.tech__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.tech__pic {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+.tech__pic::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 34px 0;
+  border-radius: 40px;
+  background: var(--orange);
+}
+.tech__item:nth-child(2) .tech__pic::before {
+  background: var(--sky);
+}
+.tech__pic > img {
+  height: 100%;
+  width: auto;
+}
+.tech__pic .laptop {
+  width: 86%;
+  max-width: 340px;
+}
+.tech h3 {
+  font-size: 1.45rem;
+  margin: 0;
+}
+.tech__for {
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: var(--orange-ink);
+}
+.tech .btn {
+  margin-top: auto;
+}
+
+/* How it works: the journey of a repair */
+.journey-band {
+  background: var(--grey-50);
+}
+.steps {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 40px 0;
+}
+.steps > li {
+  position: relative;
+  padding-right: 24px;
+}
+.steps h3 {
+  margin: 12px 0 4px;
+}
+.steps p {
+  margin: 0;
+}
+.steps__pic {
+  height: 210px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--sky);
+  margin-bottom: 18px;
+}
+.steps > li:nth-child(1) .steps__pic,
+.steps > li:nth-child(4) .steps__pic,
+.steps > li:nth-child(5) .steps__pic,
+.steps > li:nth-child(7) .steps__pic {
+  background: var(--white);
+  align-items: center;
+}
+.steps__screen,
+.steps__framed {
+  width: 140px;
+  height: auto;
+  align-self: flex-start;
+  margin-top: 22px;
+}
+.steps__screen {
+  border: 5px solid #111;
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+}
+.steps__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.steps__stars {
+  font-size: 2.3rem;
+  letter-spacing: 3px;
+  color: var(--orange);
+}
+.steps__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--on-orange);
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 960px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .steps > li:not(.steps__landlord)::before {
+    content: '';
+    position: absolute;
+    top: 246px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--orange);
+  }
+  .steps > li:nth-child(7)::before {
+    right: 24px;
+  }
+}
+.steps > .steps__landlord {
+  padding: 0 20px 20px;
+  border-radius: 28px;
+  background: var(--navy-deep);
+  color: var(--white);
+}
+.steps__landlord h3 {
+  color: var(--white);
+  margin-top: 0;
+}
+.steps__landlord .steps__pic {
+  height: 170px;
+  background: none;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.steps__landlord .laptop {
+  width: 100%;
+  max-width: 230px;
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  .steps > .steps__landlord {
+    align-self: start;
+  }
+}
+
+/* Footer logos: every logo in the same sized space, large enough to read. The three ISO badges
+   in one file get two spaces, so each badge matches the ISO 27001 one beside it. */
+.footer-logos {
+  padding: 24px 28px;
+}
+.footer-logos .logo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px;
+}
+.footer-logos .logo-strip li {
+  height: 56px;
+  justify-content: center;
+}
+.footer-logos .logo-strip img {
+  width: 100%;
+  height: 100%;
+  max-width: 132px;
+  max-height: 56px;
+  object-fit: contain;
+}
+.footer-logos .logo-strip li:has([alt^='ISO 9001']) {
+  grid-column: span 2;
+}
+.footer-logos .logo-strip [alt^='ISO 9001'] {
+  max-width: 150px;
+  max-height: 62px;
+}
+.footer-logos .logo-strip [alt='ISO 27001'] {
+  max-height: 50px;
+  filter: brightness(1.08);
+}
+@media (min-width: 900px) {
+  .footer-logos .logo-strip {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 959px) {
+  .hero-art::before {
+    top: 0;
+    border-radius: 56px 0 0 56px;
+  }
+}
+@media (max-width: 719px) {
+  .footer-logos .logo-strip.swipe-mobile {
+    display: grid !important;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    gap: 18px;
+  }
+  .footer-logos .logo-strip.swipe-mobile > li {
+    width: auto;
+    min-width: 0;
+  }
 }

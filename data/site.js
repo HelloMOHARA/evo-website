@@ -159,7 +159,7 @@ export const footerNav = [
       { label: 'Residents hub', href: '/residents' },
       { label: 'Resident FAQs', href: '/faqs/residents' },
       { label: 'How-to guides', href: '/how-to-guides' },
-      { label: 'Join the trades network', href: '/trades' },
+      { label: 'Trades hub', href: '/trades' },
       { label: 'Client login (MARS)', href: 'https://app.evo-pm.com' },
     ],
   },
@@ -192,11 +192,12 @@ export const headlineFigures = [
   { value: '90%+', label: 'Resident satisfaction' },
 ];
 
-// Compliance figures on the homepage. Items with `tbc` need EVO to confirm the number.
+// Compliance figures on the homepage. `tbc` marks a number EVO has to confirm. `hold` keeps the
+// figure off the live site until it is confirmed: delete both once it is.
 export const complianceFigures = [
-  { value: '2,000+', label: "Damp and mould cases since Awaab's Law came into effect", tbc: 'confirm number' },
-  { value: '100%', label: "Compliance with Awaab's Law emergency timescales", tbc: 'confirm number' },
-  { value: '6 to 7 days', label: 'Average damp and mould resolution', tbc: 'confirm number' },
+  { value: '2,000+', label: "Damp and mould cases resolved by EVO since Awaab's Law came into effect", tbc: 'confirm number', hold: true },
+  { value: '<7 days', label: 'Average time to resolve damp and mould', tbc: 'exact average, for example 6.4 days', hold: true },
+  { value: '99%+', label: "Emergencies handled within Awaab's Law timescales", tbc: 'exact percentage from MARS', hold: true },
 ];
 
 // GLOBAL-10: the three primary calls to action. All go to the contact form with the

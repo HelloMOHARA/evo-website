@@ -56,7 +56,6 @@ export default function HousingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Housing Associations &amp; Councils"
         title="Repairs and compliance, managed for you"
         lead="Managing repairs, keeping homes compliant and showing the evidence takes a great deal of time. EVO takes on that work, meets the deadlines and gives you the records for audits and board reports."
         crumbs={[{ label: 'Who we help' }, { label: 'Housing Associations & Councils' }]}
@@ -161,7 +160,7 @@ export default function HousingPage() {
           />
           <div className="flow">
             <div className="flow__from">
-              <strong>EVO dashboard (MARS)</strong>
+              <strong>EVO MARS platform</strong>
               <span>Repairs, certificates and resident updates</span>
             </div>
             <span className="flow__arrow" aria-hidden="true" />

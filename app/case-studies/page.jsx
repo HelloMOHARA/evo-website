@@ -39,7 +39,6 @@ export default function CaseStudiesPage() {
       {/* The hero photograph was evo-bd-reside-team, which is also the B&D section image
           further down the same page - the same picture twice. */}
       <PageHero
-        eyebrow="Case studies"
         title="A housing association and a council&rsquo;s housing company, both turned around."
         lead="Two landlords, written up in full: 1,414 homes and 2,500-plus. Both started with a pilot on part of their stock, and both widened once the numbers came in."
         crumbs={[{ label: 'Case studies' }]}

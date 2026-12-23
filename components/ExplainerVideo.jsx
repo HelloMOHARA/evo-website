@@ -1,21 +1,19 @@
-import Link from 'next/link';
 import VimeoFacade from './VimeoFacade';
 import { explainerVideo } from '@/data/testimonials';
 
-// EVO's animated explainer, the same film as on the current evo-pm.com homepage. Nothing
-// loads from Vimeo until someone presses play.
+// EVO's animated explainer, laid out as on the original evo-pm.com: a small film over the edge
+// of a grey panel. Nothing loads from Vimeo until someone presses play.
 export default function ExplainerVideo() {
   return (
     <section className="section" aria-labelledby="explainer-title">
       <div className="container explainer">
+        <VimeoFacade {...explainerVideo} posterHasPlay />
         <div>
-          <h2 id="explainer-title">See how EVO works in under two minutes</h2>
-          <p>Our short film shows how EVO brings residents, landlords and tradespeople together on every repair.</p>
-          <Link href="/how-it-works" className="text-link">
-            How it works
-          </Link>
+          <h2 id="explainer-title">Watch our explainer video</h2>
+          <p className="mb-0">
+            Our short film shows how EVO brings residents, landlords and tradespeople together on every repair.
+          </p>
         </div>
-        <VimeoFacade {...explainerVideo} rounded posterHasPlay />
       </div>
     </section>
   );

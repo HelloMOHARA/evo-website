@@ -17,7 +17,6 @@ export default function HowToGuidesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Residents"
         title="How-to guides"
         lead="Step-by-step guides to getting repairs done with the EVO Living App."
         crumbs={[{ href: '/residents', label: 'Residents' }, { label: 'How-to guides' }]}

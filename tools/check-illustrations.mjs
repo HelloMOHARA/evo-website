@@ -68,6 +68,13 @@ for (const [name, art] of Object.entries(illustrations)) {
     continue;
   }
   const b = await readFile(file);
+  if (art.file.endsWith('.svg')) {
+    const box = b.toString('utf8').match(/viewBox="([\d. ]+)"/)?.[1].split(' ').map(Number);
+    if (!box || box[2] !== art.width || box[3] !== art.height) {
+      fail.push(`${art.file} does not match the size declared in data/illustrations.js`);
+    }
+    continue;
+  }
   if (b.slice(0, 4).toString('ascii') !== 'RIFF' || b.slice(8, 12).toString('ascii') !== 'WEBP') {
     fail.push(`${art.file} is not a WebP file`);
     continue;

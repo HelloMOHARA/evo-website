@@ -16,7 +16,6 @@ export default function SocialSectorPage({ eyebrow, title, lead, crumbLabel, lea
   return (
     <>
       <PageHero
-        eyebrow={eyebrow}
         title={title}
         lead={lead}
         crumbs={[{ href: '/sectors', label: 'Who we help' }, { label: crumbLabel }]}
@@ -60,7 +59,7 @@ export default function SocialSectorPage({ eyebrow, title, lead, crumbLabel, lea
               </p>
               <p>
                 Every report, message, appointment, photograph and sign-off lives in one system. Live repairs,
-                compliance and the full history of every home sit in the EVO Dashboard, with the audit trail recorded as
+                compliance and the full history of every home sit in the EVO MARS platform, with the audit trail recorded as
                 the work happens.
               </p>
               <p>

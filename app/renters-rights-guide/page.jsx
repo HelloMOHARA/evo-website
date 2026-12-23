@@ -14,7 +14,6 @@ export default function RentersRightsGuidePage() {
   return (
     <>
       <PageHero
-        eyebrow="Free guide for landlords"
         title="The Landlords Guide to the Renters Rights Act."
         lead="Sign up to our mailing list to stay up to date with industry news, legislative changes, events and comment, and receive a free copy of our Landlords Guide to the Renters Rights Act. You can unsubscribe at any time."
         crumbs={[{ label: 'Renters Rights Act guide' }]}

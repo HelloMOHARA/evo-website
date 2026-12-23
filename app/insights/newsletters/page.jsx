@@ -37,7 +37,6 @@ export default function NewslettersPage() {
   return (
     <>
       <PageHero
-        eyebrow="Insights"
         title="The EVO newsletter."
         lead={`One email a month, and short. We have sent ${newsletters.length} issues since ${first.label}, most recently ${latest.label}.`}
         crumbs={[{ href: '/insights', label: 'Insights' }, { label: 'Newsletter' }]}

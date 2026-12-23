@@ -91,7 +91,7 @@ export const faqs = {
     },
     {
       q: 'What if we already have a management contract?',
-      a: 'EVO can work alongside an existing managing agent or letting agent contract for repairs and emergency response. Your property managers get direct access to the EVO Dashboard and our team.',
+      a: 'EVO can work alongside an existing managing agent or letting agent contract for repairs and emergency response. Your property managers get direct access to the EVO MARS platform and our team.',
     },
     {
       q: 'Can we try EVO first?',
@@ -111,7 +111,7 @@ export const faqs = {
     },
     {
       q: 'Can you help with compliance?',
-      a: 'Yes. Electrical Compliance Cover and Gas Boiler Cover can be added to any plan, covering EICRs, gas safety inspections, servicing and certification, with the records held in the EVO Dashboard.',
+      a: 'Yes. Electrical Compliance Cover and Gas Boiler Cover can be added to any plan, covering EICRs, gas safety inspections, servicing and certification, with the records held in the EVO MARS platform.',
       link: { href: '/pricing', label: 'See compliance cover prices' },
     },
     {

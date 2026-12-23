@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import Audiences from '@/components/Audiences';
 import ClosingCta from '@/components/ClosingCta';
-import FullJourney from '@/components/FullJourney';
+import GettingStarted from '@/components/GettingStarted';
 import PageHero from '@/components/PageHero';
-import Photo from '@/components/Photo';
+import Illustration from '@/components/Illustration';
+import RepairJourney from '@/components/RepairJourney';
 import { priceAddOns, variableWorks } from '@/data/plans';
 
 export const metadata = {
-  title: 'How EVO works | Repairs managed from report to completion',
+  title: 'How EVO works | We manage the entire repair journey',
   description:
-    'How EVO manages repairs from the first report to the completed job, with the EVO Living App, the EVO Trades App and the EVO Dashboard.',
+    'EVO manages the entire repair journey, using the EVO Living App, the EVO MARS platform and the EVO Trades App.',
   alternates: { canonical: '/how-it-works' },
 };
 
@@ -39,33 +40,43 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
-        eyebrow="How it works"
-        title="One service, from the first report to the completed repair"
-        lead="EVO manages every repair for you. Residents, tradespeople and landlords are connected through one system, so everyone can see what is happening."
+        title={
+          <>
+            We manage the <em>entire repair journey</em>
+          </>
+        }
+        lead="EVO is a technology-enabled repairs and maintenance service with the resident at its centre. Our digital workflow transforms how repairs are reported, managed and resolved, from the first report to the finished work."
         crumbs={[{ label: 'How it works' }]}
         art="evo-app-services"
       />
 
       <section className="section" aria-labelledby="apps-title">
         <div className="container">
-          <h2 id="apps-title">The apps and dashboard</h2>
+          <div className="section-head">
+            <h2 id="apps-title">The technology behind every repair</h2>
+            <p className="lead">
+              EVO&rsquo;s digital workflow combines modern ways of working with an accredited and vetted trades network.
+              Residents can report an issue in under 30 seconds on the EVO Living App. Tradespeople receive their jobs
+              through the EVO Trades App, so they can focus on fixing the problem without the burden of quotes and
+              admin. Landlords can see everything in the EVO MARS platform.
+            </p>
+          </div>
           <div className="mt-2">
             <Audiences />
           </div>
         </div>
       </section>
 
-      <section className="section section--grey" aria-labelledby="journey-title">
+      <section className="section journey-band" aria-labelledby="journey-title">
         <div className="container">
           <h2 id="journey-title">The journey of a repair</h2>
-          <p>Each step is recorded as it happens.</p>
-          <FullJourney twoColumn />
+          <RepairJourney />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="who-title">
+      <section className="section brand-panel brand-panel--left" aria-labelledby="who-title">
         <div className="container">
-          <div className="ev3-split">
+          <div className="split-art">
             <div>
               <h2 id="who-title">Who does the work</h2>
               <p>
@@ -78,24 +89,17 @@ export default function HowItWorksPage() {
                 <li>ISO 9001, 14001, 45001 and 27001</li>
               </ul>
             </div>
-            <Photo
-              src="/images/photos/evo-operative-radiator-repair.webp"
-              alt="An EVO operative in branded kit fitting a valve to a radiator in a resident's home"
-              width={1500}
-              height={750}
-              sizes="(min-width: 880px) 46vw, 100vw"
-            />
+            <Illustration name="evo-hero-home" size={440} />
           </div>
         </div>
       </section>
 
-      <section className="section section--grey" aria-labelledby="cover-title">
+      <section className="section" aria-labelledby="cover-title">
         <div className="container">
           <h2 id="cover-title">What we cover</h2>
           <div className="scope3 mt-2">
             <div className="scope-col scope-col--plan">
-              <span className="scope-tag">In your plan</span>
-              <h3>Reactive repairs</h3>
+              <h3>Reactive repairs in your plan</h3>
               <p>One fixed monthly fee per home, with no limit on the number of repairs in your plan.</p>
               <ul className="scope-list">
                 {inPlan.map((t) => (
@@ -109,8 +113,7 @@ export default function HowItWorksPage() {
               </p>
             </div>
             <div className="scope-col">
-              <span className="scope-tag">Optional cover</span>
-              <h3>Compliance and communal</h3>
+              <h3>Optional compliance and communal cover</h3>
               <p>A monthly price per home, added to your plan.</p>
               <Works items={priceAddOns} />
               <p className="scope-note">
@@ -120,14 +123,14 @@ export default function HowItWorksPage() {
               </p>
             </div>
             <div className="scope-col">
-              <span className="scope-tag">Other works</span>
-              <h3>Quoted for your approval</h3>
+              <h3>Other works, quoted for your approval</h3>
               <p>EVO scopes and prices this work, and starts once you approve it.</p>
               <Works items={variableWorks} />
             </div>
           </div>
         </div>
       </section>
+      <GettingStarted />
       <ClosingCta />
     </>
   );

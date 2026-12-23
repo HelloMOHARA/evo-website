@@ -1,7 +1,7 @@
 // Homepage: the challenges providers face, and what EVO does about each one.
 const CHALLENGES = [
   {
-    challenge: 'Repairs records are spread across several systems',
+    challenge: 'Repair records are spread across several systems',
     answer: 'Every repair, certificate and complaint is held in one place, with dates and photographs, ready for audit.',
   },
   {
@@ -9,7 +9,7 @@ const CHALLENGES = [
     answer: 'EVO vets the trades, books the visits and manages each job from the report to completion.',
   },
   {
-    challenge: 'Repairs costs are difficult to predict',
+    challenge: 'Repair costs are difficult to predict',
     answer: 'You pay one fixed monthly price per property, with no limit on the number of repairs in your plan.',
   },
   {
@@ -22,12 +22,8 @@ export default function ProblemAnswer() {
   return (
     <section className="section" aria-labelledby="answer-title">
       <div className="container">
-        <div className="section-head section-head--full">
+        <div className="section-head">
           <h2 id="answer-title">The challenges housing providers face, and how EVO helps</h2>
-          <p className="lead">
-            EVO provides the technology and carries out the work. Our turnkey service covers each repair from the first
-            report to the completed job, including resident feedback.
-          </p>
         </div>
         <dl className="challenges">
           {CHALLENGES.map((c) => (
@@ -37,6 +33,10 @@ export default function ProblemAnswer() {
             </div>
           ))}
         </dl>
+        <p className="lead mt-3 mb-0">
+          EVO provides the technology and carries out the work. We manage the whole repair journey, from the
+          resident&rsquo;s first report to the completed job and their feedback.
+        </p>
       </div>
     </section>
   );

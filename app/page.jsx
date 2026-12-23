@@ -1,14 +1,14 @@
-import Image from 'next/image';
 import Figures from '@/components/Figures';
 import LogoCarousel from '@/components/LogoCarousel';
 import ExplainerVideo from '@/components/ExplainerVideo';
-import WhyNow from '@/components/WhyNow';
+import WhatWeDo from '@/components/WhatWeDo';
+import AskEva from '@/components/AskEva';
+import Illustration from '@/components/Illustration';
 import ProblemAnswer from '@/components/ProblemAnswer';
 import PlansTeaser from '@/components/PlansTeaser';
 import ProofBlock from '@/components/ProofBlock';
 import ResidentVideo from '@/components/ResidentVideo';
 import ComplianceBand from '@/components/ComplianceBand';
-import GettingStarted from '@/components/GettingStarted';
 import ClosingCta from '@/components/ClosingCta';
 import { clientLogos, withFiles } from '@/data/logos';
 import { complianceFigures } from '@/data/site';
@@ -26,24 +26,14 @@ export default function HomePage() {
       <section className="home-hero">
         <div className="container home-hero__grid">
           <div className="home-hero__copy">
-            <p className="eyebrow">Fully managed repairs for housing landlords</p>
-            <h1>A fully managed, technology-led repair service for housing providers</h1>
+            <h1>
+              A fully managed, technology-led <em>repair service for housing providers</em>
+            </h1>
             <p className="lead mb-0">
               EVO works in partnership with housing providers to transform repairs and maintenance services. We deliver
               high-quality repairs through fixed-price subscription plans, improving resident communication and
               satisfaction while protecting your budget.
             </p>
-          </div>
-          <div className="home-hero__side">
-            <Image
-              className="home-hero__photo"
-              src="/images/photos/evo-resident-living-app.webp"
-              alt="An EVO team member showing a resident how to report a repair on the Living App"
-              width={1400}
-              height={933}
-              priority
-              sizes="(min-width: 960px) 46vw, 92vw"
-            />
             <img
               className="home-hero__awards"
               src="/images/awards/award-badges-interim.png"
@@ -52,10 +42,20 @@ export default function HomePage() {
               height="99"
             />
           </div>
+          <div className="hero-art">
+            <Illustration name="evo-hero-home" size={600} decorative={false} priority />
+          </div>
         </div>
       </section>
 
       <Figures />
+
+      <WhatWeDo />
+      <PlansTeaser grey={false} />
+      <ProblemAnswer />
+      <ExplainerVideo />
+      <AskEva />
+      <ProofBlock />
 
       <section className="ev3-logoband" id="clients" aria-labelledby="clients-title">
         <div className="container">
@@ -66,15 +66,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ExplainerVideo />
-      <WhyNow />
-      <PlansTeaser />
-      <ProblemAnswer />
-      <ProofBlock />
       <ResidentVideo />
       <ComplianceBand />
       <Figures items={complianceFigures} label="Compliance in numbers" />
-      <GettingStarted />
       <ClosingCta />
     </>
   );

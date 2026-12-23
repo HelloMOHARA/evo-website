@@ -1,4 +1,4 @@
-// Homepage: how a client usually starts, as one timeline.
+// How it works: how a client usually starts, as one timeline.
 const STEPS = [
   ['Agree', 'We agree the homes, the scope and the success criteria with you.'],
   ['Pilot', 'The service runs on those homes for 6 to 12 months.'],
@@ -13,6 +13,10 @@ export default function GettingStarted() {
       <div className="container">
         <div className="section-head">
           <h2 id="start-title">Most clients start with a pilot of 6 to 12 months</h2>
+          <p className="lead">
+            A pilot lets you and your residents try the service on a group of your homes first. We agree what success
+            looks like at the start, and review the results with you before you decide what happens next.
+          </p>
         </div>
         <ol className="timeline">
           {STEPS.map(([k, v]) => (

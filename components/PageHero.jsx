@@ -7,7 +7,6 @@ import Illustration from './Illustration';
 // chip over the corner. Without an image it stays single-column, which is deliberate
 // rather than an empty half-screen.
 export default function PageHero({
-  eyebrow,
   title,
   lead,
   crumbs,
@@ -36,7 +35,6 @@ export default function PageHero({
           </ol>
         </nav>
       )}
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h1>{title}</h1>
       {lead && <p className="lead">{lead}</p>}
       {children}
@@ -48,7 +46,9 @@ export default function PageHero({
       <section className="page-hero page-hero--split">
         <div className="container page-hero__grid">
           <div className="page-hero__copy">{inner}</div>
-          <Illustration name={art} size={400} priority />
+          <div className="hero-art">
+            <Illustration name={art} size={440} priority />
+          </div>
         </div>
       </section>
     );
@@ -66,7 +66,7 @@ export default function PageHero({
     <section className={`page-hero page-hero--split ${navy ? 'page-hero--navy' : ''}`}>
       <div className="container page-hero__grid">
         <div className="page-hero__copy">{inner}</div>
-        <div className="page-hero__visual">
+        <div className="page-hero__visual hero-art">
           <figure className="ev2-heroimg">
             <Image
               src={image}

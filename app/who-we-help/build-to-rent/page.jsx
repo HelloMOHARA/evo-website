@@ -30,7 +30,6 @@ export default function BuildToRentPage() {
   return (
     <>
       <PageHero
-        eyebrow="Build to Rent &amp; institutional PRS"
         title="A modern repairs service for Build to Rent"
         lead="Newer buildings come with high expectations of maintenance and building services. EVO manages every repair from the digital report to the completed job, and keeps the record for you."
         crumbs={[{ label: 'Who we help' }, { label: 'Build to Rent & institutional PRS' }]}

@@ -40,20 +40,21 @@
 // the live site on 28 September 2026. They set the aspect ratio next/image reserves, so they
 // must stay in step with whatever the fetch script writes.
 
+// SVG FILES, December 2026. Nine drawings now come from EVO's original artwork (Dropbox, Marketing &
+// Publicity / Website / Illustrations), cropped to the drawing, so they are sharp at any size. The
+// WebP ones have no original in that folder.
 export const illustrations = {
   'evo-hero-home': {
-    remote: '/media/tbrjombd/evo_00.png',
-    file: 'evo-hero-home.webp',
-    width: 1496,
-    height: 1470,
+    file: 'evo-hero-home.svg',
+    width: 818,
+    height: 705,
     alt: 'Illustration of an EVO operative at the door of a house, with the family who live there and their dog.',
   },
   // Added 28 September with the second round of placements.
   'evo-app-services': {
-    remote: '/media/s5tlj3rm/evo_07.png',
-    file: 'evo-app-services.webp',
-    width: 3001,
-    height: 2766,
+    file: 'evo-app-services.svg',
+    width: 721,
+    height: 664,
     alt: 'Illustration of a phone showing the repair categories a resident can choose from — plumbing, heating, electrics, locks and appliances.',
   },
   'evo-tracking': {
@@ -71,38 +72,33 @@ export const illustrations = {
     alt: 'Illustration of two people at a laptop together.',
   },
   'evo-team-group': {
-    remote: '/media/aecpgn1i/evo_05.png',
-    file: 'evo-team-group.webp',
-    width: 1884,
-    height: 1124,
+    file: 'evo-team-group.svg',
+    width: 904,
+    height: 539,
     alt: 'Illustration of the EVO team standing together under the outline of a house.',
   },
   'evo-letting-agents': {
-    remote: '/media/xwfpdesj/evo_02.png',
-    file: 'evo-letting-agents.webp',
-    width: 1618,
-    height: 1504,
+    file: 'evo-letting-agents.svg',
+    width: 777,
+    height: 722,
     alt: 'Illustration of a letting agent’s window, with a parent and child looking at the properties on display.',
   },
   'evo-housing-association': {
-    remote: '/media/41kn3zmy/evo_03.png',
-    file: 'evo-housing-association.webp',
-    width: 1582,
-    height: 1504,
+    file: 'evo-housing-association.svg',
+    width: 759,
+    height: 722,
     alt: 'Illustration of a block of flats with a resident standing on her balcony.',
   },
   'evo-local-authority': {
-    remote: '/media/tpwluhyu/evo_04.png',
-    file: 'evo-local-authority.webp',
-    width: 1572,
-    height: 1504,
+    file: 'evo-local-authority.svg',
+    width: 755,
+    height: 722,
     alt: 'Illustration of a street of terraced houses seen from above, with cars parked along it.',
   },
   'evo-closing': {
-    remote: '/media/om1am55h/evo_06.png',
-    file: 'evo-closing.webp',
-    width: 1704,
-    height: 1254,
+    file: 'evo-closing.svg',
+    width: 889,
+    height: 625,
     alt: 'Illustration of a family at home together on the sofa.',
   },
   'evo-landlords': {
@@ -113,17 +109,15 @@ export const illustrations = {
     alt: 'Illustration of a landlord and a letting agent shaking hands at the front door of a property.',
   },
   'evo-what-we-do': {
-    remote: '/media/humhj021/evo_13.png',
-    file: 'evo-what-we-do.webp',
-    width: 1870,
-    height: 1722,
+    file: 'evo-what-we-do.svg',
+    width: 898,
+    height: 827,
     alt: 'Illustration showing the EVO service end to end, from a resident’s report through to the work being done.',
   },
   'evo-build-to-rent': {
-    remote: '/media/zr5hwv0l/evo_14.png',
-    file: 'evo-build-to-rent.webp',
-    width: 1618,
-    height: 1505,
+    file: 'evo-build-to-rent.svg',
+    width: 648,
+    height: 649,
     alt: 'Illustration of two Build to Rent blocks with a resident walking a dog past them.',
   },
 };

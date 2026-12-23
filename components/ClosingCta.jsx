@@ -12,7 +12,7 @@ export default function ClosingCta() {
           <p className="closing__strap">For landlords who care</p>
           <h2 id="closing-title">Discover the benefits of using EVO today</h2>
           <p>
-            Our experts are happy to provide a free demonstration of the apps and dashboard, to highlight the benefits
+            Our experts are happy to provide a free demonstration of the apps and the EVO MARS platform, to highlight the benefits
             they could bring to you and your residents.
           </p>
           <Link href={cta.contact.href} className="btn btn-slate">

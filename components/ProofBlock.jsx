@@ -6,7 +6,7 @@ import Tbc from './Tbc';
 // Homepage proof. Client and resident quotes live on the case studies page, not here.
 export default function ProofBlock() {
   return (
-    <section className="section section--grey" aria-labelledby="proof-title">
+    <section className="section" aria-labelledby="proof-title">
       <div className="container">
         <div className="section-head">
           <h2 id="proof-title">Working with social landlords across London</h2>
@@ -19,11 +19,7 @@ export default function ProofBlock() {
               </Link>
               <div className="ev3-proof-body">
                 <h3>{c.client}</h3>
-                <p className="ev3-proof-stat">
-                  <strong>{c.stat.value}</strong>
-                  <span>{c.stat.label}</span>
-                </p>
-                <p className="ev3-proof-sum">
+                <p>
                   {c.summary} {c.tbc && <Tbc>{c.tbc}</Tbc>}
                 </p>
                 <Link href={c.href} className="text-link">
