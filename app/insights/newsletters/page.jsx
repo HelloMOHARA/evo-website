@@ -23,12 +23,6 @@ export const metadata = {
 // published and when, which is where to start if EVO ever recovers the content from
 // Mailchimp's campaign archive.
 
-const COVERS = [
-  'Changes to housing regulation',
-  'What the changes mean for repairs and compliance',
-  'News from EVO and the homes we look after',
-];
-
 export default function NewslettersPage() {
   return (
     <>
@@ -39,21 +33,10 @@ export default function NewslettersPage() {
 
       <section className="section">
         <div className="container">
-          <div className="grid-2">
-            <div>
-              <h2 style={{ fontSize: '1.5rem' }}>Subscribe</h2>
-              <p>Get our newsletter by email once a month. You can unsubscribe at any time, and we will not share your details.</p>
-              <MailingListForm cta="Subscribe" />
-            </div>
-
-            <div className="card card--grey">
-              <h2 style={{ fontSize: '1.5rem' }}>What&rsquo;s included</h2>
-              <ul className="tick-list mb-0">
-                {COVERS.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
+          <h2>Subscribe</h2>
+          <p>Get our newsletter by email once a month.</p>
+          <div style={{ maxWidth: 760 }}>
+            <MailingListForm cta="Subscribe" />
           </div>
 
           <p className="mt-4 mb-0">
