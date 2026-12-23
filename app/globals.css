@@ -7957,19 +7957,6 @@ input[type='radio'] {
   aspect-ratio: 1704 / 1254;
 }
 
-/* Footer, as on the original site */
-.site-footer .footer-cols h2 {
-  color: #ff8a3d;
-  font-size: 1.1rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.footer-strap {
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
 /* Client logos have white grounds, so the band behind them is white too */
 .ev3-logoband {
   background: var(--white);
@@ -8633,7 +8620,8 @@ html.is-asking-cookies body {
 .section-head h2,
 .section-head h2.h2--wide,
 .section-head .lead,
-.challenges + .lead {
+main .container > h2,
+main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   max-width: none;
 }
 
@@ -8987,62 +8975,175 @@ section:has(> .explainer) {
   }
 }
 
-/* Footer logos: every logo in the same sized space, large enough to read. The three ISO badges
-   in one file get two spaces, so each badge matches the ISO 27001 one beside it. */
-.footer-logos {
-  padding: 24px 28px;
-}
-.footer-logos .logo-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px 28px;
-}
-.footer-logos .logo-strip li {
-  height: 56px;
-  justify-content: center;
-}
-.footer-logos .logo-strip img {
-  width: 100%;
-  height: 100%;
-  max-width: 132px;
-  max-height: 56px;
-  object-fit: contain;
-}
-.footer-logos .logo-strip li:has([alt^='ISO 9001']) {
-  grid-column: span 2;
-}
-.footer-logos .logo-strip [alt^='ISO 9001'] {
-  max-width: 150px;
-  max-height: 62px;
-}
-.footer-logos .logo-strip [alt='ISO 27001'] {
-  max-height: 50px;
-  filter: brightness(1.08);
-}
-@media (min-width: 900px) {
-  .footer-logos .logo-strip {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
 @media (max-width: 959px) {
   .hero-art::before {
     top: 0;
     border-radius: 56px 0 0 56px;
   }
 }
-@media (max-width: 719px) {
-  .footer-logos .logo-strip.swipe-mobile {
-    display: grid !important;
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-    gap: 18px;
+/* Footer: the layout of the original evo-pm.com footer (Jane, 23 December 2026). */
+.site-footer {
+  padding: 44px 0 28px;
+}
+.site-footer .container {
+  position: relative;
+}
+.footer-totop {
+  position: absolute;
+  top: -66px;
+  right: var(--gutter);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--footer-bg);
+  border-radius: 50%;
+  background: #fa6400;
+  color: #fff;
+  cursor: pointer;
+}
+.footer-top {
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  align-self: start;
+  gap: 20px;
+}
+.footer-marks li {
+  margin: 0;
+}
+.footer-marks a {
+  display: block;
+}
+.footer-marks img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+.footer-marks li:first-child img {
+  height: 44px;
+}
+.footer-marks li:last-child img {
+  height: 60px;
+}
+.footer-cols {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 20px;
+}
+.site-footer .footer-cols h2 {
+  color: var(--orange);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+.footer-cols li {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: 32px;
+  padding: 14px 0;
+  border: solid rgba(255, 255, 255, 0.12);
+  border-width: 1px 0;
+}
+.footer-badges img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.footer-badges .footer-awards {
+  display: block;
+  position: relative;
+  width: 342px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.footer-badges .footer-awards a {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  border-radius: 6px;
+}
+.footer-badges .footer-awards a + a {
+  left: 38%;
+  width: 62%;
+}
+.footer-badges .footer-accreditations {
+  width: 330px;
+  max-width: 100%;
+}
+.footer-bottom {
+  align-items: center;
+  margin-top: 20px;
+}
+.footer-bottom .footer-legal {
+  gap: 8px 36px;
+}
+.footer-bottom .footer-social {
+  gap: 12px;
+}
+.footer-social li {
+  margin: 0;
+}
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fa6400;
+  color: #fff;
+}
+.site-footer .container > .footer-registration {
+  max-width: none;
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted-on-dark);
+}
+@media (min-width: 720px) {
+  .footer-cols {
+    grid-template-columns: repeat(3, 1fr);
   }
-  .footer-logos .logo-strip.swipe-mobile > li {
-    width: auto;
-    min-width: 0;
+}
+@media (min-width: 1080px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
   }
+  .footer-marks {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+}
+
+/* Compliance figures in navy, so the strip stands apart from the orange closing block below it
+   (Jane, 23 December 2026). */
+.figures--navy {
+  background: var(--navy-deep);
+}
+.figures--navy .figures__label {
+  color: #fff;
+}
+
+/* A section that carries straight on from the one above, with a single gap between them */
+.section--follows {
+  padding-top: 0;
 }

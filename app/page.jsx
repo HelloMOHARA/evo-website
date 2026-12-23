@@ -68,7 +68,7 @@ export default function HomePage() {
 
       <ResidentVideo />
       <ComplianceBand />
-      <Figures items={complianceFigures} label="Compliance in numbers" />
+      <Figures navy items={complianceFigures} label="Compliance in numbers" />
       <ClosingCta />
     </>
   );

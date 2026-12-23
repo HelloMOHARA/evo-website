@@ -58,6 +58,19 @@ export const accreditationLogos = [
   { name: 'Living Wage Employer', src: '/images/logos/accreditations/living-wage-employer.png', width: 140, height: 111 },
 ];
 
+// The versions made for the navy footer, both from the original evo-pm.com footer.
+export const footerFrameworks = [
+  { name: 'Crown Commercial Service supplier', src: '/images/logos/accreditations/crown-commercial-service-white.svg', width: 84, height: 62 },
+  { name: 'South East Consortium', src: '/images/logos/accreditations/south-east-consortium.png', width: 740, height: 204 },
+  { name: 'Procurement for Housing', src: '/images/logos/accreditations/procurement-for-housing.png', width: 575, height: 238 },
+];
+export const footerBadges = {
+  name: 'ISO 9001, ISO 14001, ISO 45001 and ISO 27001 registered. Living Wage Employer. Cyber Essentials certified. DBS checked.',
+  src: '/images/logos/accreditations/footer-badges.png',
+  width: 880,
+  height: 119,
+};
+
 export const awardBadges = { src: '/images/awards/award-badges-light.png', width: 684, height: 99 };
 
 // Tone correction for the client strip.

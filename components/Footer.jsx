@@ -1,46 +1,30 @@
 import Link from 'next/link';
-import { footerNav, company, social, contact } from '@/data/site';
-import { frameworkLogos, accreditationLogos, awardBadges } from '@/data/logos';
-import LogoStrip from './LogoStrip';
+import { footerNav, company, social } from '@/data/site';
+import { awardBadges, footerFrameworks, footerBadges } from '@/data/logos';
+import { SocialIcon } from './Icons';
+import BackToTop from './BackToTop';
 
-// Matches the footer on the original evo-pm.com: slate ground, orange column headings, the
-// real award artwork, and every framework and accreditation logo in one place.
+// The footer from the original evo-pm.com, at Jane's request (23 December 2026): logos on the
+// left, three columns of links, then awards and badges, then small print and social icons.
+// The links are updated for the new pages, and the company registration line is kept.
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <BackToTop />
         <div className="footer-top">
-          <div className="footer-brand">
-            <img src="/images/brand/evo-logo-horizontal-white.png" alt="EVO" width="91" height="40" />
-            <p className="footer-strap">For landlords who care</p>
-            {/* One address, one number, one link. The block carried a sales email, a
-                residents link, a phone number and a WhatsApp number, and Residents
-                already has a column of its own further along. */}
-            <p>
-              <a href={`mailto:${contact.salesEmail}`}>{contact.salesEmail}</a>
-              <br />
-              <a href={`tel:+44${contact.salesPhone.replace(/\D/g, '').replace(/^0/, '')}`}>{contact.salesPhone}</a>
-              <br />
-              <Link href="/contact">Contact us</Link>
-            </p>
-            <ul
-              className="footer-social"
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                display: 'flex',
-                gap: 16,
-              }}
-            >
-              {social.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="footer-marks">
+            <li>
+              <Link href="/">
+                <img src="/images/brand/evo-logo-horizontal.svg" alt="EVO home" width="309" height="142" />
+              </Link>
+            </li>
+            {footerFrameworks.map((l) => (
+              <li key={l.name}>
+                <img src={l.src} alt={l.name} width={l.width} height={l.height} loading="lazy" />
+              </li>
+            ))}
+          </ul>
           <div className="footer-cols">
             {footerNav.map((col) => (
               <div key={col.heading}>
@@ -57,39 +41,34 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Award badges only, no written list (Jane, December 2026). The clients are named in the alt text. */}
-        <div className="footer-awards" aria-label="Awards">
-          {awardBadges && (
-            <img
-              src={awardBadges.src}
-              alt="Housing Executive Awards 2025 winner, with IDS. Housing Digital Innovation Awards 2024 winner, with B&amp;D Reside."
-              width={awardBadges.width}
-              height={awardBadges.height}
-              loading="lazy"
+        <div className="footer-badges">
+          {/* One picture holding both award logos, with a link over each. */}
+          <div className="footer-awards">
+            <img src={awardBadges.src} alt="" width={awardBadges.width} height={awardBadges.height} loading="lazy" />
+            <Link
+              href="/insights/ids-and-evo-s-transformative-partnership-is-recognised-at-the-housing-executive-awards"
+              aria-label="Housing Executive Awards 2025 winner, with IDS"
             />
-          )}
-        </div>
-
-        <div className="footer-logos">
-          <LogoStrip
-            logos={[...frameworkLogos, ...accreditationLogos]}
-            color
-            label="Frameworks and accreditations"
-            swipe
-            hideMissing
-            normalise
-            normaliseArea={2900}
+            <Link
+              href="/insights/bd-reside-and-evo-win-at-the-housing-digital-awards"
+              aria-label="Housing Digital Innovation Awards 2024 winner, with B&D Reside"
+            />
+          </div>
+          <img
+            className="footer-accreditations"
+            src={footerBadges.src}
+            alt={footerBadges.name}
+            width={footerBadges.width}
+            height={footerBadges.height}
+            loading="lazy"
           />
         </div>
 
         <div className="footer-bottom">
-          <p className="mb-0">
-            {/* Registered office only. The head office is by appointment and lives on the
-                contact page; two addresses in a footer is noise. */}
-            © {new Date().getFullYear()} {company.legalName}, company number {company.companyNumber}. VAT{' '}
-            {company.vatNumber}. Registered office: {company.registeredOffice}.
-          </p>
-          <ul>
+          <ul className="footer-legal">
+            <li>
+              © <strong>EVO {new Date().getFullYear()}</strong>. All rights reserved.
+            </li>
             <li>
               <Link href="/terms-of-use">Terms of use</Link>
             </li>
@@ -99,10 +78,20 @@ export default function Footer() {
             <li>
               <Link href="/privacy-policy#cookies">Cookies</Link>
             </li>
-            <li>
-              <Link href="/contact">Contact</Link>
-            </li>
           </ul>
+          <ul className="footer-social">
+            {social.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`EVO on ${s.label}`}>
+                  <SocialIcon name={s.icon} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="footer-registration">
+          {company.legalName}, company number {company.companyNumber}. VAT {company.vatNumber}. Registered office:{' '}
+          {company.registeredOffice}.
         </div>
       </div>
     </footer>

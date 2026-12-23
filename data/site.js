@@ -82,9 +82,9 @@ export const apps = {
 };
 
 export const social = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/evopm/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/evoprop' },
-  { label: 'X (Twitter)', href: 'https://twitter.com/evo_pm' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/evoprop' },
+  { label: 'X (Twitter)', icon: 'x', href: 'https://twitter.com/evo_pm' },
+  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/evopm/' },
 ];
 
 // Menu agreed with Steve and Jane, December 2026. Insights has its own item, Compliance
@@ -123,44 +123,31 @@ export const utilityNav = [
   { label: 'Client login (MARS)', href: 'https://app.evo-pm.com', external: true },
 ];
 
-// The footer site map MIRRORS the main navigation, in the same order. It used to be a
-// different shape entirely — four columns invented for the footer — which is what made
-// it feel like it belonged to an older version of the site. Insights sits under About
-// here exactly as it does in the header, and the utility links keep their own column.
+// The three footer columns from the original evo-pm.com. Page names and their order come from
+// the top menu (Jane, 23 December 2026): Useful links reads mainNav, so the two always match.
+// Investors goes back under Useful links once the investor area is agreed.
 export const footerNav = [
   {
-    heading: 'The service',
+    heading: 'Useful links',
+    links: mainNav.map(({ label, href }) => ({ label, href })),
+  },
+  {
+    heading: 'Products',
     links: [
-      { label: 'How it works', href: '/how-it-works' },
-      { label: 'Plans & pricing', href: '/pricing' },
-      { label: 'Statutory compliance', href: '/compliance/statutory' },
-      { label: 'Regulatory compliance', href: '/compliance/regulatory' },
-      { label: 'Case studies', href: '/case-studies' },
+      { label: 'EVO MARS platform', href: '/how-it-works#mars' },
+      { label: 'EVO Living App', href: '/how-it-works#living-app' },
+      { label: 'EVO Trades App', href: '/how-it-works#trades-app' },
     ],
   },
   {
-    heading: 'Who we help',
+    heading: 'Help',
     links: [
-      { label: 'Housing Associations & Councils', href: '/who-we-help/housing' },
-      { label: 'Build to Rent & institutional PRS', href: '/who-we-help/build-to-rent' },
-    ],
-  },
-  {
-    heading: 'About',
-    links: [
-      { label: 'About EVO', href: '/about' },
-      { label: 'Insights', href: '/insights' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
-  {
-    heading: 'Residents & trades',
-    links: [
-      { label: 'Residents hub', href: '/residents' },
-      { label: 'Resident FAQs', href: '/faqs/residents' },
-      { label: 'How-to guides', href: '/how-to-guides' },
-      { label: 'Trades hub', href: '/trades' },
+      { label: 'Residents', href: '/residents' },
+      { label: 'Trades', href: '/trades' },
       { label: 'Client login (MARS)', href: 'https://app.evo-pm.com' },
+      { label: 'Contact us', href: '/contact' },
+      { label: 'How-to guides', href: '/how-to-guides' },
+      { label: 'FAQs', href: '/faqs/residents' },
     ],
   },
 ];

@@ -20,7 +20,7 @@ const CHALLENGES = [
 
 export default function ProblemAnswer() {
   return (
-    <section className="section" aria-labelledby="answer-title">
+    <section className="section section--follows" aria-labelledby="answer-title">
       <div className="container">
         <div className="section-head">
           <h2 id="answer-title">The challenges housing providers face, and how EVO helps</h2>

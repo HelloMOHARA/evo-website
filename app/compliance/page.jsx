@@ -47,7 +47,7 @@ export default function CompliancePage() {
           </ul>
         </div>
       </section>
-      <Figures items={complianceFigures} label="Compliance in numbers" />
+      <Figures navy items={complianceFigures} label="Compliance in numbers" />
       <ClosingCta />
     </>
   );

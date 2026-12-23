@@ -137,7 +137,7 @@ export default function RegulatoryPage() {
           </p>
         </div>
       </section>
-      <Figures items={complianceFigures} label="Damp and mould in numbers" />
+      <Figures navy items={complianceFigures} label="Damp and mould in numbers" />
 
       <section className="section" aria-labelledby="record-title">
         <div className="container">

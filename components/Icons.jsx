@@ -64,3 +64,17 @@ export function PlayStoreIcon() {
     </svg>
   );
 }
+
+const SOCIAL_PATHS = {
+  facebook: 'M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V21h3.3z',
+  x: 'M17.5 3.5h3l-6.6 7.5 7.7 10h-6l-4.7-6.2-5.4 6.2h-3l7-8L2.1 3.5h6.2l4.3 5.6 4.9-5.6zm-1.1 15.7h1.7L7.5 5.2H5.7l10.7 14z',
+  linkedin: 'M7.300 20.500H3.700V9h3.600v11.500zM5.500 7.400a2.100 2.100 0 110-4.200 2.100 2.100 0 010 4.200zM20.500 20.500h-3.600v-5.600c0-1.300 0-3-1.800-3s-2.100 1.400-2.100 2.900v5.700H9.400V9h3.500v1.600c.5-.9 1.700-1.900 3.400-1.900 3.600 0 4.300 2.400 4.300 5.500v6.300z',
+};
+
+export function SocialIcon({ name }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={SOCIAL_PATHS[name]} />
+    </svg>
+  );
+}
