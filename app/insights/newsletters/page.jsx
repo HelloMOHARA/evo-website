@@ -2,12 +2,11 @@ import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import MailingListForm from '@/components/MailingListForm';
 import ClosingCta from '@/components/ClosingCta';
-import { newsletters } from '@/data/newsletters';
 
 export const metadata = {
   title: 'The EVO newsletter | EVO',
   description:
-    'One email a month since September 2023: what changed in repairs, compliance and regulation, and what it means in practice. Subscribe to the EVO newsletter.',
+    'Subscribe to the monthly EVO newsletter for changes to housing regulation, what they mean for repairs and compliance, and news from EVO.',
   alternates: { canonical: '/insights/newsletters' },
 };
 
@@ -25,20 +24,16 @@ export const metadata = {
 // Mailchimp's campaign archive.
 
 const COVERS = [
-  'What actually changed in regulation that month, rather than what was announced',
-  'What it means in practice for repairs, compliance and evidence',
-  'What we are seeing across the portfolio, including the things that are not working',
+  'Changes to housing regulation',
+  'What the changes mean for repairs and compliance',
+  'News from EVO and the homes we look after',
 ];
 
 export default function NewslettersPage() {
-  const first = newsletters[0];
-  const latest = newsletters[newsletters.length - 1];
-
   return (
     <>
       <PageHero
-        title="The EVO newsletter."
-        lead={`One email a month, and short. We have sent ${newsletters.length} issues since ${first.label}, most recently ${latest.label}.`}
+        title="The EVO newsletter"
         crumbs={[{ href: '/insights', label: 'Insights' }, { label: 'Newsletter' }]}
       />
 
@@ -47,12 +42,12 @@ export default function NewslettersPage() {
           <div className="grid-2">
             <div>
               <h2 style={{ fontSize: '1.5rem' }}>Subscribe</h2>
-              <p>You can stop at any point, and we do not pass your address to anyone.</p>
+              <p>Get our newsletter by email once a month. You can unsubscribe at any time, and we will not share your details.</p>
               <MailingListForm cta="Subscribe" />
             </div>
 
             <div className="card card--grey">
-              <p className="eyebrow">What is in it</p>
+              <h2 style={{ fontSize: '1.5rem' }}>What&rsquo;s included</h2>
               <ul className="tick-list mb-0">
                 {COVERS.map((c) => (
                   <li key={c}>{c}</li>
@@ -62,11 +57,11 @@ export default function NewslettersPage() {
           </div>
 
           <p className="mt-4 mb-0">
-            Longer pieces go in{' '}
+            You can also read our latest articles in{' '}
             <Link href="/insights" className="text-link">
               Insights
             </Link>
-            , which is free to read and needs no sign-up.
+            .
           </p>
         </div>
       </section>
