@@ -8642,6 +8642,14 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
 .page-hero--split .page-hero__grid {
   padding-block: clamp(28px, 4vw, 56px);
 }
+/* The homepage hero fills the first screen, so the orange figures band only appears on
+   scrolling (Steve, 24 December 2026). 116px is the top banner plus the header. The cap stops
+   very tall monitors getting a mostly empty screen. */
+.home-hero__grid {
+  min-height: min(calc(100vh - 116px), 1200px);
+  min-height: min(calc(100svh - 116px), 1200px);
+  align-content: center;
+}
 .home-hero h1 em,
 .page-hero h1 em {
   font-style: normal;
@@ -8662,7 +8670,7 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   position: absolute;
   left: 62%;
   right: -100vw;
-  top: -400px;
+  top: -600px;
   bottom: -20px;
   background: var(--orange);
   border-radius: 0 0 0 56px;
