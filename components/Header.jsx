@@ -55,7 +55,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label="EVO home">
-          <img src="/images/brand/evo-logo-horizontal.svg" alt="EVO" width="75" height="34" />
+          <img src="/images/brand/evo-logo-horizontal.svg" alt="EVO" width="109" height="50" />
         </Link>
 
         <nav

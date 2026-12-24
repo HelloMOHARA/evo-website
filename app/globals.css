@@ -8689,6 +8689,38 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   color: var(--muted);
 }
 
+/* The header logo at the size of the one on the original evo-pm.com, 109 x 50 (Steve,
+   24 December 2026). It is 35px wider than before and the desktop menu had no room to spare,
+   so the header is a little wider and the menu sits closer together on smaller laptops. */
+.logo img {
+  height: 42px;
+}
+@media (min-width: 600px) {
+  .logo img {
+    height: 50px;
+  }
+}
+.header-inner {
+  max-width: min(1400px, 100%);
+}
+@media (min-width: 1260px) and (max-width: 1439px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .main-nav > ul > li > a,
+  .main-nav .nav-parent {
+    padding-inline: 7px;
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 1260px) and (max-width: 1319px) {
+  .main-nav > ul > li > a,
+  .main-nav .nav-parent,
+  .ev3-util a {
+    padding-inline: 5px;
+  }
+}
+
 /* Curved panels that run off one side of the page */
 .brand-panel {
   position: relative;
@@ -9041,7 +9073,8 @@ section:has(> .explainer) {
   height: 48px;
 }
 .footer-marks li:first-child img {
-  height: 44px;
+  height: 54px;
+  object-fit: contain;
 }
 .footer-marks li:last-child img {
   height: 60px;
