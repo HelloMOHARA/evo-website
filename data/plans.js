@@ -124,7 +124,7 @@ export const plans = [
     short: 'Designed for new-build and Build to Rent. The fewest exceptions.',
     description:
       'Designed for new-build developments and Build to Rent portfolios. Because these homes have newer systems, fixtures and infrastructure, Home Trust covers everything within scope up to £2,500 plus VAT per repair (total labour and materials), without the layered thresholds or exclusions that older stock needs.',
-    priceLabel: 'Price on application',
+    priceLabel: 'POA',
   },
 ];
 
