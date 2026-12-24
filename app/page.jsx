@@ -51,8 +51,8 @@ export default function HomePage() {
       <Figures />
 
       <WhatWeDo />
-      <PlansTeaser grey={false} />
       <ProblemAnswer />
+      <PlansTeaser grey={false} />
       <ExplainerVideo />
       <AskEva />
       <ProofBlock />

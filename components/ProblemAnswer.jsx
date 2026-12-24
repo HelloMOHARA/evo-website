@@ -1,4 +1,5 @@
-// Homepage: the challenges providers face, and what EVO does about each one.
+// Homepage: the challenges providers face, and what EVO does about each one. Above the plans, on
+// the same blue panel as "Ask EVA" (Steve, 24 December 2026).
 const CHALLENGES = [
   {
     challenge: 'Repair records are spread across several systems',
@@ -20,7 +21,7 @@ const CHALLENGES = [
 
 export default function ProblemAnswer() {
   return (
-    <section className="section section--follows" aria-labelledby="answer-title">
+    <section className="section brand-panel brand-panel--sky" aria-labelledby="answer-title">
       <div className="container">
         <div className="section-head">
           <h2 id="answer-title">The challenges housing providers face, and how EVO helps</h2>
