@@ -8758,11 +8758,26 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   margin-top: 8px;
 }
 
+/* Grey backgrounds sit closer to what is inside them (Steve, 24 December 2026). --grey-gap is
+   the space above and below the content. The curved panels add their own inset to it, so the
+   white space outside them stays the same. */
+:root {
+  --grey-gap: clamp(24px, 2.5vw, 36px);
+}
+.section.section--grey,
+.section.section--warm,
+.section.journey-band {
+  padding-block: var(--grey-gap);
+}
+.brand-panel--left {
+  padding-block: calc(clamp(12px, 2vw, 28px) + var(--grey-gap));
+}
+
 /* Explainer film: small, over the edge of the panel */
 .explainer {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(28px, 4vw, 52px);
+  padding-block: var(--grey-gap);
 }
 .explainer::before {
   content: '';
