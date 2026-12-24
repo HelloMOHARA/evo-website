@@ -114,6 +114,20 @@ export const illustrations = {
     height: 827,
     alt: 'Illustration showing the EVO service end to end, from a resident’s report through to the work being done.',
   },
+  // Two details lifted from the drawings above for the homepage challenge cards (Steve, 24 December
+  // 2026): the operative from evo-hero-home, and the two small charts from evo-app-services.
+  'evo-contractor': {
+    file: 'evo-contractor.svg',
+    width: 620,
+    height: 600,
+    alt: 'Illustration of an EVO operative with a toolbox outside a house.',
+  },
+  'evo-cost-graph': {
+    file: 'evo-cost-graph.svg',
+    width: 620,
+    height: 600,
+    alt: 'Illustration of a line graph and a pie chart.',
+  },
   'evo-build-to-rent': {
     file: 'evo-build-to-rent.svg',
     width: 648,

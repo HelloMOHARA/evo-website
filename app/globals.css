@@ -89,11 +89,12 @@
   --grey-100: #eef1f3;
   --line: #dfe4e8;
   --white: #ffffff;
-  /* Text used ON a bright orange field. White small text on #ff6600 is only 2.9:1,
-     so anything under 18.66px bold uses this instead: 5.3:1 on the same orange, and
-     it keeps the band bright rather than deepening it. */
-  --on-orange: #3a1c00;
-  --on-orange-soft: #421f00;
+  /* Text used ON a bright orange field. WHITE EVERYWHERE, whatever the size: Steve's call,
+     24 December 2026. It measures 2.94:1 on #ff6600, below the WCAG AA bar of 4.5:1 for small
+     text. It was #3a1c00 (5.31:1) and #421f00 before, and notes further down this file that
+     describe dark text on orange are from then. */
+  --on-orange: #ffffff;
+  --on-orange-soft: #ffffff;
   --tbc-bg: #fff3bf;
   --tbc-line: #c99a00;
   --tbc-text: #5c4400;
@@ -3648,7 +3649,7 @@ textarea {
   padding-block: 18px;
 }
 .ev2-pair--total > div:first-child {
-  color: var(--on-orange-soft);
+  color: var(--navy-deep);
 }
 .ev2-pair--total .ev2-b {
   background: var(--orange);
@@ -4131,7 +4132,7 @@ textarea {
 }
 .ev2-start h2 em {
   font-style: normal;
-  color: #2b1400;
+  color: var(--on-orange);
 }
 .ev2-start-lead {
   color: var(--on-orange);
@@ -7849,23 +7850,67 @@ input[type='radio'] {
 
 /* Challenges, and what EVO does about each */
 .challenges {
+  list-style: none;
   margin: 0;
+  padding: 0;
   display: grid;
-  gap: 24px 56px;
+  gap: 24px;
 }
-@media (min-width: 760px) {
+/* The top margin is the room the drawing needs above the card. */
+.challenges > li {
+  margin: 76px 0 0;
+  padding: 0 24px 26px;
+  background: var(--grey-50);
+  border-radius: 11px;
+  box-shadow: 0 0 30px rgba(142, 139, 129, 0.22);
+}
+.challenges .brand-circle {
+  margin: -70px 0 18px;
+}
+/* The MARS laptop on the same white disc, and in the same 170px of height, as the drawings. */
+.challenges__laptop {
+  width: 200px;
+  height: 170px;
+  margin: -70px 0 18px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.challenges__laptop::before {
+  content: '';
+  position: absolute;
+  inset: 0 15px;
+  border: 1px solid var(--navy-deep);
+  border-radius: 50%;
+  background: var(--white);
+}
+.challenges__laptop .laptop__lid {
+  border-radius: 8px 8px 0 0;
+  box-shadow: none;
+}
+.challenges__laptop .laptop__base {
+  height: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.challenges__laptop .laptop__camera {
+  display: none;
+}
+.challenges h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+.challenges p {
+  margin: 0;
+}
+@media (min-width: 640px) {
   .challenges {
     grid-template-columns: 1fr 1fr;
   }
 }
-.challenges dt {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-  margin-bottom: 4px;
-}
-.challenges dd {
-  margin: 0;
+@media (min-width: 1080px) {
+  .challenges {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* Pilot timeline */
@@ -8367,7 +8412,7 @@ input[type='radio'] {
 .journey__stars {
   font-size: 2.6rem;
   letter-spacing: 4px;
-  color: var(--navy-deep);
+  color: var(--on-orange);
 }
 
 /* Residents */
@@ -8498,7 +8543,6 @@ input[type='radio'] {
   font-size: 1.2rem;
   font-weight: 700;
 }
-.flip > button,
 .guide-steps .num {
   color: var(--on-orange);
 }
@@ -8796,6 +8840,80 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   border-radius: 11px;
   box-shadow: 0 0 30px rgba(142, 139, 129, 0.22);
 }
+/* The savings check under the plan cards, on the same white card. */
+.savings {
+  margin-top: 32px;
+  padding: 32px clamp(24px, 2.8vw, 40px);
+  background: var(--white);
+  border-radius: 11px;
+  box-shadow: 0 0 30px rgba(142, 139, 129, 0.22);
+}
+.savings h3 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+.savings__ask {
+  display: grid;
+  gap: 14px 32px;
+  align-items: center;
+}
+.savings__ask label {
+  max-width: 52ch;
+}
+.savings__input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 240px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+.savings__input .input {
+  min-width: 0;
+  font-weight: 700;
+}
+.savings__results {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.savings__results li {
+  margin: 0;
+  padding: 20px 22px;
+  background: var(--grey-50);
+  border-radius: 11px;
+}
+.savings__results h4 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+.savings__results p {
+  margin: 0;
+}
+.savings__results .savings__figure {
+  margin-bottom: 6px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--navy-deep);
+}
+.savings__results .savings__figure--save {
+  color: var(--orange-ink);
+}
+@media (min-width: 760px) {
+  .savings__ask {
+    grid-template-columns: 1fr 240px;
+  }
+}
+@media (min-width: 860px) {
+  .savings__results {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
 .plan-card3--bronze {
   --tier: #b5821e;
 }
@@ -8931,7 +9049,6 @@ section:has(> .explainer) {
   margin: 0;
 }
 .brand-panel--sky p,
-.brand-panel--sky dd,
 .brand-panel--sky .lead {
   color: var(--navy);
 }
