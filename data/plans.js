@@ -84,6 +84,33 @@ export const visitCharges = [
 export const priceReview =
   'Your price is fixed for the first 12 months. Any annual review after that is capped at CPI plus 1%, and takes effect on 1 April.';
 
+// What housing associations in England spend on routine maintenance, per home, per year. Planned
+// maintenance and major works are left out, because the plans only cover reactive repairs (Steve,
+// 30 December 2026). £3.8bn across 2.944 million homes owned or managed, year to March 2025, from the
+// Regulator of Social Housing's 2025 Global Accounts. Update it when the next accounts come out.
+export const industryAverageSpend = 1291;
+// Repairs over a plan's limit, which the savings check adds to the plan's price so the plans compare
+// fairly (Steve, 30 December 2026). Home 500 leaves out both kinds, Home 1000 only the large ones,
+// and Home Trust neither.
+//   repairsPerYear  per home, at the industry average spend: Steve's figure. A home with a higher or
+//                   lower spend is taken to have more or fewer repairs, in proportion.
+//   percent, averageCost  from EVO's completed jobs in MARS: about 9,500 repairs in homes, January 2024
+//                   to September 2026, each with its follow-up works, without VAT. Damp and mould, boiler
+//                   replacements, roofing and voids are left out, as the plans exclude them. MARS does not
+//                   link follow-up works to a repair, so these are the middle of a range: mid-size 5.1 to
+//                   6.8% at £671 to £681, large 1.7 to 2.9% at £1,417 to £1,443.
+export const repairsPerYear = 3;
+export const midSizeRepairs = { percent: 6, averageCost: 675 };
+export const largeRepairs = { percent: 2.3, averageCost: 1430 };
+export const overLimitCost = (planId, spend) => {
+  const repairs = (spend / industryAverageSpend) * repairsPerYear;
+  const cost = ({ percent, averageCost }) => Math.round((repairs * percent * averageCost) / 100);
+  const large = cost(largeRepairs);
+  return { home500: cost(midSizeRepairs) + large, home1000: large }[planId] ?? 0;
+};
+export const industryAverageSource =
+  'Industry average: housing associations in England, 2024/25, based on the Regulator of Social Housing’s 2025 Global Accounts. This is the routine maintenance figure. Planned maintenance and major works are not included.';
+
 export const defaultOrgType = 'standard';
 
 export const plans = [
@@ -92,7 +119,7 @@ export const plans = [
     name: 'Home 500',
     threshold: 500,
     thresholdLabel: 'Up to £500 + VAT per repair',
-    coverage: 'Covers 85 to 90% of reactive repairs',
+    coverage: 'Covers 85% to 90% of reactive repairs',
     tag: 'Entry level',
     summary: 'Our entry-level plan, for day-to-day repairs up to £500 plus VAT each.',
     short: 'Our entry-level plan. Lower-value, high-volume day-to-day repairs.',
@@ -104,7 +131,7 @@ export const plans = [
     name: 'Home 1000',
     threshold: 1000,
     thresholdLabel: 'Up to £1,000 + VAT per repair',
-    coverage: 'Covers 90 to 95% of reactive repairs',
+    coverage: 'Covers 90% to 95% of reactive repairs',
     tag: 'Most popular',
     summary:
       'Our most popular plan, for a wider range of repairs up to £1,000 plus VAT each, including selected replacements where a repair is not viable.',
@@ -118,13 +145,13 @@ export const plans = [
     name: 'Home Trust',
     threshold: 2500,
     thresholdLabel: 'Up to £2,500 + VAT per repair',
-    coverage: 'Covers 95 to 99% of reactive repairs',
+    coverage: 'Covers 95% to 99% of reactive repairs',
     tag: 'New build and BTR',
     summary: 'Designed for new-build and Build to Rent homes, for repairs up to £2,500 plus VAT each.',
     short: 'Designed for new-build and Build to Rent. The fewest exceptions.',
     description:
       'Designed for new-build developments and Build to Rent portfolios. Because these homes have newer systems, fixtures and infrastructure, Home Trust covers everything within scope up to £2,500 plus VAT per repair (total labour and materials), without the layered thresholds or exclusions that older stock needs.',
-    priceLabel: 'Price on application',
+    priceLabel: 'POA',
   },
 ];
 

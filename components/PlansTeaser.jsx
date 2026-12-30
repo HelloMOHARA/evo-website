@@ -1,4 +1,5 @@
-import { PlanBoxes } from './PlanBoxes';
+import PlanCards from './PlanCards';
+import SavingsCheck from './SavingsCheck';
 import { vatNote } from '@/data/plans';
 
 // The three plans, each with its all-in monthly price (Managed Technology plus the plan),
@@ -18,8 +19,9 @@ export default function PlansTeaser({
             your homes.
           </p>
         </div>
-        <PlanBoxes />
+        <PlanCards />
         <p className="small muted mt-2 mb-0">{vatNote}</p>
+        <SavingsCheck />
       </div>
     </section>
   );

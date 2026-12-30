@@ -376,7 +376,7 @@ const CHECKS = [
   // ---- Residents page, 27 September ----
   {
     page: '/residents',
-    name: 'res-a. the top box is EVO orange, heading white, small text readable',
+    name: 'res-a. the top box is EVO orange, all text white',
     test: () => {
       const box = document.querySelector('.ev2-getapp--orange');
       if (!box) return 'the orange top box is not there';
@@ -401,8 +401,10 @@ const CHECKS = [
       for (const el of box.querySelectorAll('p, .eyebrow')) {
         if (el.closest('.btn') || el.closest('.app-badge')) continue;
         const c = getComputedStyle(el).color;
-        if (/255,\s*255,\s*255/.test(c)) {
-          return `"${el.textContent.trim().slice(0, 24)}" is white on orange (2.94:1) and needs --on-orange`;
+        // 24 December: Steve asked for white text on orange everywhere, so small text is white
+        // again. It measures 2.94:1, below the 4.5:1 bar described above.
+        if (!/255,\s*255,\s*255/.test(c)) {
+          return `"${el.textContent.trim().slice(0, 24)}" is ${c} on orange, not white`;
         }
       }
       return true;

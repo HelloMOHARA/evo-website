@@ -176,7 +176,7 @@ export const headlineFigures = [
   { value: '6,000+', label: 'Homes managed' },
   { value: '90%+', label: 'First time fix rate' },
   { value: '<10 days', label: 'Average repair resolution' },
-  { value: '90%+', label: 'Resident satisfaction' },
+  { value: '92%', label: 'Resident satisfaction' },
 ];
 
 // Compliance figures on the homepage. `tbc` marks a number EVO has to confirm. `hold` keeps the

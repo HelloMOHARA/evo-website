@@ -89,11 +89,12 @@
   --grey-100: #eef1f3;
   --line: #dfe4e8;
   --white: #ffffff;
-  /* Text used ON a bright orange field. White small text on #ff6600 is only 2.9:1,
-     so anything under 18.66px bold uses this instead: 5.3:1 on the same orange, and
-     it keeps the band bright rather than deepening it. */
-  --on-orange: #3a1c00;
-  --on-orange-soft: #421f00;
+  /* Text used ON a bright orange field. WHITE EVERYWHERE, whatever the size: Steve's call,
+     24 December 2026. It measures 2.94:1 on #ff6600, below the WCAG AA bar of 4.5:1 for small
+     text. It was #3a1c00 (5.31:1) and #421f00 before, and notes further down this file that
+     describe dark text on orange are from then. */
+  --on-orange: #ffffff;
+  --on-orange-soft: #ffffff;
   --tbc-bg: #fff3bf;
   --tbc-line: #c99a00;
   --tbc-text: #5c4400;
@@ -2383,6 +2384,41 @@ table.data tbody th {
   font-size: 0.9rem;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
+/* The video pop-up: as large as the window allows, with the close button above the corner. */
+.video-dialog {
+  width: min(1200px, calc(100vw - 32px), calc((100vh - 140px) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: #000;
+}
+.video-dialog::backdrop {
+  background: rgba(11, 11, 11, 0.8);
+}
+.video-dialog__close {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.video-dialog__close:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -4px;
+}
+html:has(.video-dialog[open]) {
+  overflow: hidden;
+}
 .video-frame {
   position: relative;
   width: 100%;
@@ -3648,7 +3684,7 @@ textarea {
   padding-block: 18px;
 }
 .ev2-pair--total > div:first-child {
-  color: var(--on-orange-soft);
+  color: var(--navy-deep);
 }
 .ev2-pair--total .ev2-b {
   background: var(--orange);
@@ -4131,7 +4167,7 @@ textarea {
 }
 .ev2-start h2 em {
   font-style: normal;
-  color: #2b1400;
+  color: var(--on-orange);
 }
 .ev2-start-lead {
   color: var(--on-orange);
@@ -4249,10 +4285,7 @@ textarea {
   padding: var(--sec-y-tight) 0;
 }
 .ev3-logoband-hd {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin: 0 0 12px;
-  font-weight: 600;
+  margin: 0 0 28px;
 }
 
 /* ---------- Plans teaser tiers (mockup .plans) ----------
@@ -7731,21 +7764,29 @@ input[type='radio'] {
   object-fit: contain;
   filter: grayscale(1);
 }
-.logo-carousel:hover .logo-carousel__track,
-.logo-carousel.is-paused .logo-carousel__track {
+.logo-carousel:hover .logo-carousel__track {
   animation-play-state: paused;
 }
-.logo-carousel__toggle {
-  display: block;
-  margin: 6px 0 0 auto;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--muted);
-  text-decoration: underline;
-  cursor: pointer;
+/* The colour version lies exactly over the grey one and fades in. */
+.logo-carousel__row li {
+  position: relative;
+}
+.logo-carousel__row img {
+  transition: opacity 0.2s;
+}
+.logo-carousel__row .logo-carousel__colour {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: none;
+  opacity: 0;
+}
+.logo-carousel__row .has-colour:hover img {
+  opacity: 0 !important;
+}
+.logo-carousel__row .has-colour:hover .logo-carousel__colour {
+  opacity: 1 !important;
 }
 @keyframes logo-loop {
   to {
@@ -7756,8 +7797,7 @@ input[type='radio'] {
   .logo-carousel__window {
     overflow-x: auto;
   }
-  .logo-carousel__row[aria-hidden],
-  .logo-carousel__toggle {
+  .logo-carousel__row[aria-hidden] {
     display: none;
   }
 }
@@ -7849,23 +7889,67 @@ input[type='radio'] {
 
 /* Challenges, and what EVO does about each */
 .challenges {
+  list-style: none;
   margin: 0;
+  padding: 0;
   display: grid;
-  gap: 24px 56px;
+  gap: 24px;
 }
-@media (min-width: 760px) {
+/* The top margin is the room the drawing needs above the card. */
+.challenges > li {
+  margin: 76px 0 0;
+  padding: 0 24px 26px;
+  background: var(--grey-50);
+  border-radius: 11px;
+  box-shadow: 0 0 30px rgba(142, 139, 129, 0.22);
+}
+.challenges .brand-circle {
+  margin: -70px 0 18px;
+}
+/* The MARS laptop on the same white disc, and in the same 170px of height, as the drawings. */
+.challenges__laptop {
+  width: 200px;
+  height: 170px;
+  margin: -70px 0 18px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.challenges__laptop::before {
+  content: '';
+  position: absolute;
+  inset: 0 15px;
+  border: 1px solid var(--navy-deep);
+  border-radius: 50%;
+  background: var(--white);
+}
+.challenges__laptop .laptop__lid {
+  border-radius: 8px 8px 0 0;
+  box-shadow: none;
+}
+.challenges__laptop .laptop__base {
+  height: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.challenges__laptop .laptop__camera {
+  display: none;
+}
+.challenges h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+.challenges p {
+  margin: 0;
+}
+@media (min-width: 640px) {
   .challenges {
     grid-template-columns: 1fr 1fr;
   }
 }
-.challenges dt {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-  margin-bottom: 4px;
-}
-.challenges dd {
-  margin: 0;
+@media (min-width: 1080px) {
+  .challenges {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* Pilot timeline */
@@ -7942,15 +8026,11 @@ input[type='radio'] {
 }
 .closing h2 {
   color: #fff;
-  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
 }
 .closing p {
-  font-size: 1.2rem;
-  font-weight: 600;
-  max-width: 34em;
+  max-width: 30em;
 }
 .closing .closing__strap {
-  font-weight: 700;
   margin-bottom: 8px;
 }
 .closing__art {
@@ -8367,7 +8447,7 @@ input[type='radio'] {
 .journey__stars {
   font-size: 2.6rem;
   letter-spacing: 4px;
-  color: var(--navy-deep);
+  color: var(--on-orange);
 }
 
 /* Residents */
@@ -8488,17 +8568,32 @@ input[type='radio'] {
    carry white text use an orange a shade deeper, which gives 3.05:1 and looks the same. White
    text on them must stay large: 24px, or 18.7px in bold. */
 .figures,
-.closing,
-.ev2-band,
 .statrow--orange {
   background: #fa6400;
 }
-.closing p,
-.ev2-band > .container > p {
-  font-size: 1.2rem;
-  font-weight: 700;
+/* The orange panels carry the original evo-pm.com lettering and orange: a semi-bold heading and
+   normal-weight text (Steve, 30 December 2026: bold looked too strong). */
+.closing h2,
+.ev2-band h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
 }
-.flip > button,
+.closing p,
+.closing .closing__strap,
+.ev2-band > .container > p {
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.closing .btn {
+  min-height: 44px;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .guide-steps .num {
   color: var(--on-orange);
 }
@@ -8642,6 +8737,14 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
 .page-hero--split .page-hero__grid {
   padding-block: clamp(28px, 4vw, 56px);
 }
+/* The homepage hero fills the first screen, so the orange figures band only appears on
+   scrolling (Steve, 24 December 2026). 116px is the top banner plus the header. The cap stops
+   very tall monitors getting a mostly empty screen. */
+.home-hero__grid {
+  min-height: min(calc(100vh - 116px), 1200px);
+  min-height: min(calc(100svh - 116px), 1200px);
+  align-content: center;
+}
 .home-hero h1 em,
 .page-hero h1 em {
   font-style: normal;
@@ -8662,7 +8765,7 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   position: absolute;
   left: 62%;
   right: -100vw;
-  top: -400px;
+  top: -600px;
   bottom: -20px;
   background: var(--orange);
   border-radius: 0 0 0 56px;
@@ -8679,6 +8782,38 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
 .article-date {
   margin: 12px 0 0;
   color: var(--muted);
+}
+
+/* The header logo at the size of the one on the original evo-pm.com, 109 x 50 (Steve,
+   24 December 2026). It is 35px wider than before and the desktop menu had no room to spare,
+   so the header is a little wider and the menu sits closer together on smaller laptops. */
+.logo img {
+  height: 42px;
+}
+@media (min-width: 600px) {
+  .logo img {
+    height: 50px;
+  }
+}
+.header-inner {
+  max-width: min(1400px, 100%);
+}
+@media (min-width: 1260px) and (max-width: 1439px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .main-nav > ul > li > a,
+  .main-nav .nav-parent {
+    padding-inline: 7px;
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 1260px) and (max-width: 1319px) {
+  .main-nav > ul > li > a,
+  .main-nav .nav-parent,
+  .ev3-util a {
+    padding-inline: 5px;
+  }
 }
 
 /* Curved panels that run off one side of the page */
@@ -8718,11 +8853,276 @@ main .container > p:not(.contact-note):not(.ev3-from):not(.ev3-from-split) {
   margin-top: 8px;
 }
 
+/* Grey backgrounds sit closer to what is inside them (Steve, 24 December 2026). --grey-gap is
+   the space above and below the content. The curved panels add their own inset to it, so the
+   white space outside them stays the same. */
+:root {
+  --grey-gap: clamp(24px, 2.5vw, 36px);
+}
+.section.section--grey,
+.section.section--warm,
+.section.journey-band {
+  padding-block: var(--grey-gap);
+}
+.brand-panel--left {
+  padding-block: calc(clamp(12px, 2vw, 28px) + var(--grey-gap));
+}
+
+/* Homepage plan cards, after the Bronze, Silver and Gold cards on the original evo-pm.com
+   (Steve, 24 December 2026). The metal colours are the originals. The button text is dark, not
+   white as it was there, because white is too faint to read on the silver and the gold. */
+.plan-cards3,
+.plan-card3__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.plan-cards3 {
+  display: grid;
+  gap: 24px;
+}
+.plan-card3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 32px clamp(24px, 2.8vw, 40px);
+  background: var(--white);
+  border-radius: 11px;
+  box-shadow: 0 0 30px rgba(142, 139, 129, 0.22);
+}
+/* The savings check under the plan cards: the questions on EVO orange, the plans beside them. */
+.savings {
+  margin-top: 32px;
+  overflow: hidden;
+  display: grid;
+  background: var(--white);
+  border-radius: 11px;
+  box-shadow: 0 0 30px rgba(142, 139, 129, 0.22);
+}
+.savings__ask {
+  padding: 26px clamp(22px, 2.4vw, 34px) 30px;
+  background: var(--orange);
+  color: var(--white);
+  border-radius: 0 0 56px 0;
+}
+.savings__ask h3 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.savings__ask p,
+.savings__ask label {
+  font-weight: 400;
+  line-height: 1.4;
+}
+.savings__average {
+  margin: 0 0 18px;
+}
+.savings__ask label {
+  display: block;
+  margin: 14px 0 6px;
+}
+.savings__input {
+  position: relative;
+  width: 150px;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+.savings__input > span {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.savings__input .input {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px 6px 30px;
+  border-color: var(--white);
+  font-weight: 700;
+}
+.savings__input--count .input {
+  padding-left: 13px;
+}
+.savings__answer {
+  display: flex;
+  flex-direction: column;
+  padding: 24px clamp(22px, 2.4vw, 34px);
+}
+.savings__basis {
+  margin: 0;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+.savings__results {
+  flex: 1;
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.savings__results li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: center;
+  margin: 0;
+  padding: 16px 0;
+}
+.savings__results li + li {
+  border-top: 1px solid var(--line);
+}
+.savings__results h4 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.savings__results p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.savings__cost strong {
+  font-size: 1.3rem;
+  color: var(--navy-deep);
+}
+.savings__results .savings__parts {
+  font-size: 0.8125rem;
+}
+.savings__results .savings__figure {
+  grid-column: 2;
+}
+.savings__figure strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--navy-deep);
+}
+.savings__figure--save strong {
+  color: var(--orange-ink);
+}
+.savings__note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+@media (min-width: 640px) {
+  .savings__results li {
+    grid-template-columns: 28px minmax(0, 1fr) 150px;
+  }
+  .savings__answer--total .savings__results li {
+    grid-template-columns: 28px minmax(0, 1fr) 128px 192px;
+  }
+  .savings__answer--total .savings__results .savings__figure {
+    font-size: 0.875rem;
+  }
+  .savings__answer--total .savings__figure strong {
+    font-size: 1.3rem;
+  }
+  .savings__results .savings__figure {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1000px) {
+  .savings {
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  }
+}
+.plan-card3--bronze {
+  --tier: #b5821e;
+}
+.plan-card3--silver {
+  --tier: #b8b9ba;
+}
+.plan-card3--gold {
+  --tier: #e5c100;
+}
+.plan-card3__badge {
+  color: var(--tier);
+}
+.plan-card3 h3 {
+  margin: 8px 0 14px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+.plan-card3__list li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.plan-card3__list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.22em;
+  width: 7px;
+  height: 13px;
+  margin-left: 4px;
+  border: solid var(--tier);
+  border-width: 0 3px 3px 0;
+  transform: rotate(42deg);
+}
+.plan-card3__more {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--tier);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.plan-card3__foot {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.plan-card3__price {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy-deep);
+}
+.plan-card3__price span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.plan-card3__btn {
+  display: block;
+  padding: 13px 12px;
+  border-radius: 4px;
+  background: var(--tier);
+  color: #1a1f24;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.plan-card3__btn:hover {
+  background: var(--navy-deep);
+  color: var(--white);
+}
+@media (min-width: 900px) {
+  .plan-cards3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.6vw, 38px);
+  }
+}
+
 /* Explainer film: small, over the edge of the panel */
 .explainer {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(28px, 4vw, 52px);
+  padding-block: var(--grey-gap);
 }
 .explainer::before {
   content: '';
@@ -8745,8 +9145,7 @@ section:has(> .explainer) {
     inset: 0 -20px;
     border-radius: 0;
   }
-  .explainer .video-facade,
-  .explainer .video-frame {
+  .explainer .video-facade {
     max-width: 420px;
   }
 }
@@ -9033,7 +9432,8 @@ section:has(> .explainer) {
   height: 48px;
 }
 .footer-marks li:first-child img {
-  height: 44px;
+  height: 54px;
+  object-fit: contain;
 }
 .footer-marks li:last-child img {
   height: 60px;
@@ -9141,6 +9541,28 @@ section:has(> .explainer) {
 .figures--navy {
   background: var(--navy-deep);
 }
+/* The orange strip is slim, with the lighter lettering of the other orange panels. */
+.figures--plain:not(.figures--navy) {
+  padding: 16px 0;
+  background: var(--orange);
+}
+.figures--plain:not(.figures--navy) li {
+  margin: 0;
+}
+.figures--plain:not(.figures--navy) .figures__value {
+  font-weight: 600;
+}
+.figures--plain:not(.figures--navy) .figures__label {
+  margin-top: 2px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+@media (min-width: 1000px) {
+  .figures--plain:not(.figures--navy) .figures__label {
+    max-width: none;
+  }
+}
 .figures--navy .figures__label {
   color: #fff;
 }
@@ -9155,4 +9577,17 @@ section:has(> .explainer) {
   .flip {
     height: 410px;
   }
+}
+
+/* TEXT RUNS THE FULL WIDTH OF WHATEVER HOLDS IT (Steve, 30 December 2026). Earlier notes in this
+   file about keeping lines short, and the max-widths beside them, no longer apply to text. Pictures,
+   form fields and the video keep their own sizes. */
+main :is(h1, h2, h3, h4, p, li, dd, dt, blockquote, label, .prose, .section-head, .figures__label) {
+  max-width: none !important;
+}
+.container--narrow {
+  max-width: var(--container);
+}
+.prose :is(img, figure, iframe, video) {
+  max-width: min(100%, 720px);
 }
