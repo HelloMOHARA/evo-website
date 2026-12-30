@@ -118,12 +118,32 @@ export const logoTone = {
   'South East Consortium': 'light-artwork',
 };
 
+// The coloured version of each client logo, shown when someone points at it on the homepage. Most
+// of the main files are grey artwork, so those need a second file: the same picture at the same
+// size and position, so the two line up. A logo that is not listed stays grey.
+export const logoColour = {
+  'B&D Reside': '/images/logos/clients/bd-reside-colour.png',
+  IDS: '/images/logos/clients/ids-colour.png',
+  'Islington and Shoreditch Housing Association': '/images/logos/clients/isha.png',
+  'Greenhill Housing': '/images/logos/clients/greenhill-housing.png',
+  J49: '/images/logos/clients/j49.png',
+  'Soho Housing': '/images/logos/clients/soho-housing-colour.png',
+  'British Land': '/images/logos/clients/british-land-colour.png',
+  Resonance: '/images/logos/clients/resonance-colour.png',
+  // LRM and Storm use black logos, so black is their full version.
+  LRM: '/images/logos/clients/lrm-colour.png',
+  'Storm Housing Group': '/images/logos/clients/storm-housing-group-colour.png',
+  // The current Thames Reach logo (December 2026), already in colour.
+  'Thames Reach': '/images/logos/clients/thames-reach.png',
+};
+
 export const logoOpacity = {
   'Islington and Shoreditch Housing Association': 0.5,
   'Greenhill Housing': 0.31,
   J49: 0.32,
   'Storm Housing Group': 0.49,
   LRM: 0.62,
+  'Thames Reach': 0.38,
   // Not a tone measurement - this one is a brightness(0) mark (see logoTone above), lifted off
   // pure black so it reads as the same weight as the greyed logos beside it.
   'South East Consortium': 0.72,

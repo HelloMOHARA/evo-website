@@ -1,11 +1,10 @@
-import Image from 'next/image';
 import Illustration from './Illustration';
 import Laptop from './Laptop';
 
 // Homepage: the challenges providers face, and what EVO does about each one. Above the plans, as
 // cards in the style of the sectors page on the original evo-pm.com, where the picture stands
 // over the top edge of its card (Steve, 24 December 2026). The pictures are decorative: each one
-// repeats its heading. The last is a photograph because EVO has only one drawing of an operative.
+// repeats its heading.
 const CHALLENGES = [
   {
     picture: (
@@ -27,17 +26,7 @@ const CHALLENGES = [
     answer: 'You pay one fixed monthly price per property, with no limit on the number of repairs in your plan.',
   },
   {
-    picture: (
-      <div className="brand-circle brand-circle--photo" style={{ '--circle-size': '170px' }}>
-        <Image
-          src="/images/photos/evo-operative-radiator-repair-square.webp"
-          alt=""
-          width={750}
-          height={750}
-          sizes="170px"
-        />
-      </div>
-    ),
+    picture: <Illustration name="evo-second-visit" size={170} />,
     challenge: 'Some repairs need a second visit',
     answer: 'Work carries a 12-month warranty. If a repair is not right, EVO arranges the return visit.',
   },
@@ -59,7 +48,7 @@ export default function ProblemAnswer() {
             </li>
           ))}
         </ul>
-        <p className="lead mt-3 mb-0">
+        <p className="mt-3 mb-0">
           EVO provides the technology and carries out the work. We manage the whole repair journey, from the
           resident&rsquo;s first report to the completed job and their feedback.
         </p>

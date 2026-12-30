@@ -114,8 +114,9 @@ export const illustrations = {
     height: 827,
     alt: 'Illustration showing the EVO service end to end, from a resident’s report through to the work being done.',
   },
-  // Two details lifted from the drawings above for the homepage challenge cards (Steve, 24 December
-  // 2026): the operative from evo-hero-home, and the two small charts from evo-app-services.
+  // Three pictures made from the drawings above for the homepage challenge cards (Steve, 24 December
+  // 2026): the operative from evo-hero-home, the two small charts from evo-app-services, and a man
+  // from evo-team-group with the pipe and tools from evo-what-we-do (his mug is now a spanner).
   'evo-contractor': {
     file: 'evo-contractor.svg',
     width: 620,
@@ -127,6 +128,12 @@ export const illustrations = {
     width: 620,
     height: 600,
     alt: 'Illustration of a line graph and a pie chart.',
+  },
+  'evo-second-visit': {
+    file: 'evo-second-visit.svg',
+    width: 620,
+    height: 600,
+    alt: 'Illustration of an operative holding a spanner beside a pipe.',
   },
   'evo-build-to-rent': {
     file: 'evo-build-to-rent.svg',

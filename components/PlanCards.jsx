@@ -4,9 +4,9 @@ import { plans, combinedPrice, coverPath, formatPrice } from '@/data/plans';
 // The homepage plan cards, in the style of the Bronze, Silver and Gold cards on the original
 // evo-pm.com (Steve, 24 December 2026). The colours step up with the plans, but the plans keep
 // their own names. The wording and prices come from data/plans.js.
-const tiers = { home500: 'bronze', home1000: 'silver', homeTrust: 'gold' };
+export const tiers = { home500: 'bronze', home1000: 'silver', homeTrust: 'gold' };
 
-function Shield() {
+export function Shield() {
   return (
     <svg className="plan-card3__badge" viewBox="0 0 28 32" width="28" height="32" fill="none" aria-hidden="true">
       <path
