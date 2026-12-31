@@ -9573,7 +9573,7 @@ section:has(> .explainer) {
 }
 
 /* Room for the longest board biography where the cards are narrowest */
-@media (max-width: 420px), (min-width: 640px) and (max-width: 767px), (min-width: 940px) and (max-width: 1199px) {
+@media (max-width: 420px), (min-width: 640px) and (max-width: 859px), (min-width: 940px) and (max-width: 1239px) {
   .flip {
     height: 410px;
   }
@@ -9590,4 +9590,162 @@ main :is(h1, h2, h3, h4, p, li, dd, dt, blockquote, label, .prose, .section-head
 }
 .prose :is(img, figure, iframe, video) {
   max-width: min(100%, 720px);
+}
+
+/* Homepage: the sentence under the challenge cards is bold, and the plans follow on closely
+   below it (Jane, 31 December 2026). */
+.section--leads {
+  padding-bottom: 0;
+}
+.challenges__summary {
+  font-weight: 700;
+}
+
+/* White space between the navy figures and the orange closing block, the same as the space
+   above the navy strip (Jane, 31 December 2026). */
+.figures--navy + .closing {
+  margin-top: clamp(12px, 2vw, 28px);
+}
+
+/* Smaller board boxes (Jane, 31 December 2026). A box grows when it is turned over, so the
+   biography on the back still fits. */
+.board {
+  gap: 24px 36px;
+  align-items: start;
+}
+.flip:not(.is-open) {
+  height: 262px;
+}
+/* The turn and the change of height run together, and start fast so the biography shows at once. */
+.flip {
+  transition: height 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.flip__inner {
+  transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
+}
+/* With a mouse, a turned card opens over what is below it, so the page does not move. */
+@media (hover: hover) and (min-width: 640px) {
+  .board > li {
+    height: 262px;
+  }
+  .flip.is-open {
+    z-index: 2;
+  }
+  .flip.is-open .flip__back {
+    box-shadow: 0 10px 28px rgba(35, 48, 59, 0.22);
+  }
+}
+.flip__front img {
+  margin-top: 22px;
+}
+.flip__label {
+  padding-top: 12px;
+}
+.flip:not(.is-open) > button {
+  padding-bottom: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  .flip__inner {
+    transition: none;
+  }
+}
+/* Only the name itself turns the card on hover, not the empty space beside it */
+.flip__label h4 {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Staff cards turn over like the board cards. The front keeps the height of the tallest card in
+   its row, and an open card is as tall as its biography needs (see components/FlipCard.jsx). */
+.staff > li {
+  display: flex;
+  min-width: 0;
+}
+.flip.flip--staff {
+  width: 100%;
+  height: auto;
+  transition: none;
+}
+.flip.flip--staff.is-open {
+  height: var(--open-height);
+}
+.flip--staff .flip__front {
+  position: relative;
+  height: 100%;
+  padding-bottom: 34px;
+  background: none;
+  border-radius: 0;
+}
+.flip--staff .flip__inner {
+  height: 100%;
+}
+.flip--staff .flip__front img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+.flip--staff .flip__label {
+  padding: 10px 0 0;
+  text-align: left;
+}
+.flip--staff .flip__label h4 {
+  margin-inline: 0;
+}
+.flip--staff h4 {
+  font-size: 1rem;
+}
+.flip--staff .flip__label p {
+  margin-top: 2px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.flip--staff .flip__back {
+  padding: 16px 16px 48px;
+}
+.flip--staff .flip__back p {
+  font-size: 0.88rem;
+}
+.flip--staff > button,
+.flip--staff:not(.is-open) > button {
+  justify-content: flex-start;
+  padding: 0;
+  font-size: 0.92rem;
+}
+.flip--staff.is-open > button {
+  padding: 0 16px 14px;
+}
+@media (hover: hover) and (min-width: 640px) {
+  .flip--staff.is-open {
+    margin-bottom: calc(-1 * var(--grow));
+  }
+}
+/* Where an open card pushes its row taller, the card beside it keeps its own height */
+@media (hover: none), (max-width: 639px) {
+  .staff:has(.is-open) > li {
+    align-items: flex-start;
+  }
+}
+
+/* The picture on the left of the text instead of the right. On phones it still follows the text. */
+@media (min-width: 860px) {
+  .split-art--left {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .split-art--left > :last-child {
+    order: -1;
+  }
+}
+
+/* About: slightly less space between the sections, and between the teams (Jane, 31 December 2026) */
+.section--snug {
+  --sec-y: clamp(28px, 3vw, 40px);
+}
+.page-hero + .section--snug {
+  padding-top: clamp(10px, 1.2vw, 16px);
+}
+.section--snug .staff-group {
+  margin-top: 28px;
 }

@@ -34,7 +34,7 @@ const CHALLENGES = [
 
 export default function ProblemAnswer() {
   return (
-    <section className="section" aria-labelledby="answer-title">
+    <section className="section section--leads" aria-labelledby="answer-title">
       <div className="container">
         <div className="section-head">
           <h2 id="answer-title">The challenges housing providers face, and how EVO helps</h2>
@@ -48,7 +48,7 @@ export default function ProblemAnswer() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 mb-0">
+        <p className="challenges__summary mt-3 mb-0">
           EVO provides the technology and carries out the work. We manage the whole repair journey, from the
           resident&rsquo;s first report to the completed job and their feedback.
         </p>
