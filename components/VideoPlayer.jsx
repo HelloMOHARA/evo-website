@@ -1,42 +1,21 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
+import VideoDialog from './VideoDialog';
 
-// A poster with a play button over it, which becomes a normal video the moment it is
-// pressed. Added 25 September 2026 (Sam, point 8).
+// A poster with a play button over it. Pressing it plays the video in a pop-up over the page,
+// the same as the explainer video (Jane, 31 December 2026).
 //
-// Why it is needed: a bare <video poster preload="none"> shows a still with no reliable
-// affordance. Some browsers draw a play triangle over it, some draw a control bar, and
-// Safari on iOS draws neither until you tap. So a first-time visitor sees what looks
-// like a photograph and moves on — which for the one piece of resident footage EVO has
-// is an expensive thing to get wrong.
-//
-// preload="none" is kept, so nothing downloads until someone actually presses play: the
-// file is 10MB, and most visitors will never watch it.
-
-export default function VideoPlayer({ posterAlt = '', src, poster, width, height, captions, label = 'Play the video' }) {
-  const ref = useRef(null);
-  const [started, setStarted] = useState(false);
-
-  function play() {
-    setStarted(true);
-    // The element only exists once started, so wait a tick for React to render it.
-    requestAnimationFrame(() => {
-      ref.current?.focus();
-      ref.current?.play();
-    });
-  }
-
+// The poster is needed because a bare <video> shows a still with no reliable play button: it
+// differs by browser, and Safari on iOS draws none until you tap. Nothing downloads until
+// someone presses play. The file is 10MB, and most visitors will never watch it.
+export default function VideoPlayer({ posterAlt = '', src, poster, width, height, label = 'Play the video' }) {
+  const dialog = useRef(null);
+  const title = label.replace(/^Play the /, 'The ');
   return (
-    <div className="ev3-player" style={{ aspectRatio: `${width} / ${height}` }}>
-      {started ? (
-        <video ref={ref} tabIndex={0} aria-label={label.replace(/^Play the /, 'The ')} controls autoPlay playsInline poster={poster} width={width} height={height}>
-          <source src={src} type="video/mp4" />
-          {captions && <track kind="captions" src={captions} srcLang="en-GB" label="English" />}
-          Your browser cannot play this video.
-        </video>
-      ) : (
-        <button type="button" className="ev3-player-poster" onClick={play}>
+    <>
+      <div className="ev3-player">
+        <button type="button" className="ev3-player-poster" aria-haspopup="dialog" onClick={() => dialog.current.open()}>
           <img src={poster} alt={posterAlt} width={width} height={height} loading="lazy" decoding="async" />
           <span className="ev3-player-btn" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
@@ -45,7 +24,13 @@ export default function VideoPlayer({ posterAlt = '', src, poster, width, height
           </span>
           <span className="visually-hidden">{label}</span>
         </button>
-      )}
-    </div>
+      </div>
+      <VideoDialog ref={dialog} title={title} portrait={height > width}>
+        <video aria-label={title} controls autoPlay playsInline poster={poster} width={width} height={height}>
+          <source src={src} type="video/mp4" />
+          Your browser cannot play this video.
+        </video>
+      </VideoDialog>
+    </>
   );
 }

@@ -6,9 +6,13 @@ import Illustration from './Illustration';
 export default function ComplianceBand() {
   return (
     <section className="section brand-panel brand-panel--left" aria-labelledby="compliance-title">
-      <div className="container split-art">
+      <div className="container">
+        <h2 id="compliance-title" className="one-line-title">
+          Statutory and regulatory compliance
+        </h2>
+      </div>
+      <div className="container split-art split-art--top">
         <div>
-          <h2 id="compliance-title">Statutory and regulatory compliance</h2>
           <h3>Statutory: we do the work</h3>
           <p>
             Gas safety and boiler servicing, electrical inspections (EICRs), portable appliance testing, and smoke and

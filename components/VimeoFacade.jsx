@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { PlayIcon } from './Icons';
+import VideoDialog from './VideoDialog';
 
 // Click-to-load Vimeo player (brief HOME-03): nothing loads from Vimeo until the
 // visitor presses play, which protects page speed. No autoplay on page load.
@@ -10,19 +11,13 @@ import { PlayIcon } from './Icons';
 // Captions are switched on with texttrack=en (upload captions or an SRT in Vimeo).
 export default function VimeoFacade({ vimeoId, title, poster, rounded = false, posterHasPlay = false }) {
   const dialog = useRef(null);
-  const [open, setOpen] = useState(false);
-  const play = () => {
-    setOpen(true);
-    dialog.current.showModal();
-  };
-  const close = () => dialog.current.close();
   return (
     <>
       <button
         type="button"
         className={`video-facade ${rounded ? 'video-facade--rounded' : ''}`}
         aria-haspopup="dialog"
-        onClick={play}
+        onClick={() => dialog.current.open()}
       >
         {poster ? (
           <img src={poster} alt="" loading="lazy" decoding="async" />
@@ -40,28 +35,14 @@ export default function VimeoFacade({ vimeoId, title, poster, rounded = false, p
         )}
         <span className={posterHasPlay ? 'visually-hidden' : 'video-facade__label'}>Play video: {title}</span>
       </button>
-      {/* The browser closes it on Escape. A click on the dark area lands on the dialog itself. */}
-      <dialog
-        ref={dialog}
-        className="video-dialog"
-        aria-label={title}
-        onClose={() => setOpen(false)}
-        onClick={(e) => e.target === e.currentTarget && close()}
-      >
-        <button type="button" className="video-dialog__close" aria-label="Close video" onClick={close}>
-          <span aria-hidden="true">&times;</span>
-        </button>
-        {open && (
-          <div className="video-frame">
-            <iframe
-              src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&texttrack=en&dnt=1`}
-              title={title}
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        )}
-      </dialog>
+      <VideoDialog ref={dialog} title={title}>
+        <iframe
+          src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&texttrack=en&dnt=1`}
+          title={title}
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
+      </VideoDialog>
     </>
   );
 }

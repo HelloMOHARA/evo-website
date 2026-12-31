@@ -4842,18 +4842,6 @@ textarea {
    A vertical 9:16 reel beside the argument. The video is capped in height so a portrait
    clip cannot run away with the page, and the whole thing stacks on a phone with the
    player first — which is the right order there, because the video IS the point. */
-.ev3-voxpop {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: center;
-}
-@media (min-width: 880px) {
-  .ev3-voxpop {
-    grid-template-columns: minmax(240px, 320px) 1fr;
-    gap: 44px;
-  }
-}
 .ev3-voxpop-player {
   margin: 0;
   border-radius: var(--radius);
@@ -4864,15 +4852,6 @@ textarea {
   width: 100%;
   justify-self: center;
 }
-.ev3-voxpop-player video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  background: #000;
-}
-
 /* Short published testimonials, shown together. Volume is part of the signal for this
    audience, so they sit in a masonry-ish grid rather than a carousel. */
 .ev3-quotes {
@@ -5198,7 +5177,6 @@ textarea {
   overflow: hidden;
   background: #000;
 }
-.ev3-player video,
 .ev3-player-poster img {
   display: block;
   width: 100%;
@@ -9169,8 +9147,8 @@ section:has(> .explainer) {
 .brand-panel--sky .lead {
   color: var(--navy);
 }
-.eva-demo .laptop {
-  max-width: 440px;
+.brand-panel--sky .laptop {
+  max-width: 520px;
   margin-inline: auto;
 }
 .eva-demo__label {
@@ -9748,4 +9726,104 @@ main :is(h1, h2, h3, h4, p, li, dd, dt, blockquote, label, .prose, .section-head
 }
 .section--snug .staff-group {
   margin-top: 28px;
+}
+
+/* A section title kept on one line: it sits above the columns, and shrinks a touch on narrow
+   windows. Phones still wrap it, because fitting it there would make it too small. */
+@media (min-width: 440px) and (max-width: 640px) {
+  .one-line-title {
+    font-size: min(1.6rem, calc((100vw - 40px) / 18.5));
+  }
+}
+
+/* Homepage: less white space above and below the explainer video (Jane, 31 December 2026).
+   The gap above is the plans section's bottom padding plus the video's top padding. The gap below
+   is the video's bottom padding plus the inset of the blue EVA panel. Both come to the same. */
+section:has(> .explainer) {
+  padding-block: clamp(14px, 1.7vw, 22px) clamp(14px, 1.3vw, 16px);
+}
+section:has(+ section > .explainer) {
+  padding-bottom: clamp(12px, 1.7vw, 22px);
+}
+
+/* Centred notes split evenly when they need two lines, so no word is left on its own */
+p.center {
+  text-wrap: balance;
+}
+
+/* "All prices are per home per month" under the homepage plans */
+.container > p.plans-note {
+  font-size: 0.875rem;
+}
+
+/* Homepage residents video: on a panel like the explainer, playing in a pop-up (Jane,
+   31 December 2026). The still is a tall photo, so it is cropped to keep the whole face. */
+.voxpop-strip .ev3-player {
+  aspect-ratio: 27 / 23;
+  border-radius: 0;
+}
+.voxpop-strip .ev3-player-poster img {
+  object-position: 50% 4%;
+}
+/* In the corner, so it does not cover the resident's face */
+.voxpop-strip .ev3-player-btn {
+  left: auto;
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  width: 56px;
+  height: 56px;
+  transform: none;
+}
+.voxpop-strip .ev3-player-poster:hover .ev3-player-btn {
+  transform: scale(1.07);
+}
+.voxpop-strip .ev3-player-btn svg {
+  width: 26px;
+  height: 26px;
+}
+@media (min-width: 640px) {
+  .voxpop-strip .explainer {
+    grid-template-columns: 270px 1fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+}
+@media (min-width: 860px) {
+  .voxpop-strip .explainer::before {
+    left: 12%;
+  }
+}
+.video-dialog--portrait {
+  width: min(480px, calc(100vw - 32px), calc((100vh - 140px) * 9 / 16));
+}
+.video-dialog--portrait .video-frame {
+  aspect-ratio: 9 / 16;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* Ask EVA: the same space above and below its content as the other curved panels */
+.brand-panel--sky {
+  padding-block: calc(clamp(12px, 2vw, 28px) + var(--grey-gap));
+}
+.voxpop-strip .ev3-voxpop-player,
+.voxpop-strip .ev3-player {
+  border: 0;
+  background: none;
+}
+/* No line between the client logos and the panel below them */
+.ev3-logoband:has(+ .voxpop-strip) {
+  border-bottom: 0;
+  padding-bottom: clamp(12px, 1.7vw, 22px);
+}
+/* Light blue, the same as the Ask EVA panel (Jane, 31 December 2026) */
+.voxpop-strip .explainer::before {
+  background: var(--sky);
+}
+.voxpop-strip .lead {
+  color: var(--navy);
 }

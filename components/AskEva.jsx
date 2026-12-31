@@ -20,9 +20,6 @@ export default function AskEva() {
             EVA is built into the EVO MARS platform. Ask a question about your homes or repairs. You can also create
             your own dashboards, using the widgets and KPIs that are important to your organisation.
           </p>
-        </div>
-        <div className="eva-demo">
-          <Laptop />
           <p className="eva-demo__label">Questions you could ask EVA</p>
           <ul className="eva-demo__list">
             {QUESTIONS.map((q) => (
@@ -30,6 +27,7 @@ export default function AskEva() {
             ))}
           </ul>
         </div>
+        <Laptop />
       </div>
     </section>
   );

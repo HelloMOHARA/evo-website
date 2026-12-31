@@ -20,7 +20,7 @@ export default function PlansTeaser({
           </p>
         </div>
         <PlanCards />
-        <p className="small muted mt-2 mb-0">{vatNote}</p>
+        <p className="small muted center plans-note mt-2 mb-0">{vatNote}</p>
         <SavingsCheck />
       </div>
     </section>
