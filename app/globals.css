@@ -9759,20 +9759,20 @@ p.center {
 /* Homepage residents video: on a panel like the explainer, playing in a pop-up (Jane,
    31 December 2026). The still is a tall photo, so it is cropped to keep the whole face. */
 .voxpop-strip .ev3-player {
-  aspect-ratio: 27 / 23;
+  aspect-ratio: 4 / 3;
   border-radius: 0;
 }
 .voxpop-strip .ev3-player-poster img {
-  object-position: 50% 4%;
+  object-position: 50% 16.5%;
 }
 /* In the corner, so it does not cover the resident's face */
 .voxpop-strip .ev3-player-btn {
   left: auto;
   top: auto;
-  right: 12px;
-  bottom: 12px;
-  width: 56px;
-  height: 56px;
+  right: 14px;
+  bottom: 14px;
+  width: 64px;
+  height: 64px;
   transform: none;
 }
 .voxpop-strip .ev3-player-poster:hover .ev3-player-btn {
@@ -9782,16 +9782,10 @@ p.center {
   width: 26px;
   height: 26px;
 }
-@media (min-width: 640px) {
-  .voxpop-strip .explainer {
-    grid-template-columns: 270px 1fr;
-    gap: clamp(28px, 4vw, 56px);
-  }
-}
-@media (min-width: 860px) {
-  .voxpop-strip .explainer::before {
-    left: 12%;
-  }
+/* The same width as the explainer video. It is taller, 4:3, to fit the face in. */
+.voxpop-strip .ev3-voxpop-player {
+  max-width: 420px;
+  justify-self: start;
 }
 .video-dialog--portrait {
   width: min(480px, calc(100vw - 32px), calc((100vh - 140px) * 9 / 16));

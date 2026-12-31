@@ -8,8 +8,8 @@ export const caseStudies = [
     href: '/case-studies#ids',
     client: 'Industrial Dwellings Society (IDS)',
     short: 'IDS',
-    summary: 'EVO provides repairs for IDS residents. Together we won Partnership of the Year at the Housing Executive Awards 2025.',
-    tbc: 'IDS result figures to be supplied',
+    // Jane's copy, 31 December 2026. The figure is from the IDS article published on evo-pm.com.
+    summary: 'Repair resolution times have halved across 1,414 homes.',
     // ids-resident-engagement-day is 1000x1333, PORTRAIT, and this card is a landscape
     // box - half the picture was being cropped away. This one is landscape and is also an
     // IDS photograph, so the card still shows the right client.
@@ -19,10 +19,11 @@ export const caseStudies = [
   {
     id: 'bd-reside',
     href: '/case-studies#bd-reside',
-    client: 'B&D Reside, Barking and Dagenham',
+    client: 'B&D Reside',
     short: 'B&D Reside',
-    summary:
-      'EVO provides a full repairs service for B&D Reside. Together we won Best Repairs and Maintenance Innovation at the Housing Digital Innovation Awards 2024.',
+    // Jane's copy, 31 December 2026. The figure is from the 380-home pilot, as reported by Inside
+    // Housing in April 2024.
+    summary: '80% of residents were using the app within nine months.',
     image: '/images/photos/evo-bd-reside-team.webp',
     alt: 'The EVO and B&D Reside teams together outside',
   },

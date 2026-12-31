@@ -179,12 +179,14 @@ export const headlineFigures = [
   { value: '92%', label: 'Resident satisfaction' },
 ];
 
-// Compliance figures on the homepage. `tbc` marks a number EVO has to confirm. `hold` keeps the
-// figure off the live site until it is confirmed: delete both once it is.
+// Compliance figures on the homepage and compliance pages. The yellow tags were taken off for
+// Jane on 31 December 2026, but EVO still has to confirm all three: the number of cases, the exact
+// average (for example 6.4 days) and the exact percentage from MARS. `hold` keeps a figure off the
+// live site until it is confirmed: delete it once it is.
 export const complianceFigures = [
-  { value: '2,000+', label: "Damp and mould cases resolved by EVO since Awaab's Law came into effect", tbc: 'confirm number', hold: true },
-  { value: '<7 days', label: 'Average time to resolve damp and mould', tbc: 'exact average, for example 6.4 days', hold: true },
-  { value: '99%+', label: "Emergencies handled within Awaab's Law timescales", tbc: 'exact percentage from MARS', hold: true },
+  { value: '2,000+', label: "Damp and mould cases resolved by EVO since Awaab's Law came into effect", hold: true },
+  { value: '<7 days', label: 'Average time to resolve damp and mould', hold: true },
+  { value: '99%+', label: "Emergencies handled within Awaab's Law timescales", hold: true },
 ];
 
 // GLOBAL-10: the three primary calls to action. All go to the contact form with the
