@@ -1,37 +1,25 @@
-import { SHOW_TBC } from '@/data/site';
 import { board, departments, initials } from '@/data/team';
 import FlipCard from './FlipCard';
 import Tbc from './Tbc';
 
-// The board, then everyone else by department. A person without a photograph shows their
-// initials until one is added to data/team.js. Everyone's card turns over to a biography: add it
-// as `bio` in data/team.js. Until then the back shows a yellow tag, and on the live site, where
-// the tags are off, that person has no Biography link.
+// The board, whose cards turn over to a biography, then everyone else by department with a
+// photograph, name and job title. A person without a photograph shows their initials until one is
+// added to data/team.js.
 function Person({ p }) {
-  const picture = (
-    <div className="ev3-person-photo">
-      {p.photo ? (
-        <img src={p.photo} alt="" loading="lazy" decoding="async" />
-      ) : (
-        <span aria-hidden="true">{initials(p.name)}</span>
-      )}
-    </div>
-  );
-  const note = p.tbc && <Tbc>{p.tbc}</Tbc>;
-  if (!p.bio && !SHOW_TBC) {
-    return (
-      <li className="ev3-person">
-        {picture}
-        <div className="ev3-person-text">
-          <h4>{p.name}</h4>
-          <p className="ev3-person-role">{p.role}</p>
-        </div>
-      </li>
-    );
-  }
   return (
-    <li>
-      <FlipCard name={p.name} role={p.role} bio={p.bio || <Tbc>biography to come</Tbc>} front={{ picture, note }} />
+    <li className="ev3-person">
+      <div className="ev3-person-photo">
+        {p.photo ? (
+          <img src={p.photo} alt="" loading="lazy" decoding="async" />
+        ) : (
+          <span aria-hidden="true">{initials(p.name)}</span>
+        )}
+      </div>
+      <div className="ev3-person-text">
+        <h4>{p.name}</h4>
+        <p className="ev3-person-role">{p.role}</p>
+        {p.tbc && <Tbc>{p.tbc}</Tbc>}
+      </div>
     </li>
   );
 }

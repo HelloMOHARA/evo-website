@@ -5,7 +5,7 @@
 // Files ending -grey are the same photographs with the background replaced by plain light grey
 // (--grey-100, as behind the initials) and cropped to a similar head size. The originals are kept
 // beside them (Jane, 31 December 2026).
-// `bio` is the biography on the back of the person's card, about 40 words for staff. `tbc` shows a yellow tag until it is confirmed.
+// `bio` is the biography on the back of a board member's card. Staff do not have one. `tbc` shows a yellow tag until it is confirmed.
 
 export const board = [
   {
